@@ -1,0 +1,101 @@
+<div>
+{% for product in collections.all.products %}
+    <product-page handle="{{ product.handle }}">
+        <div class="product-item" data-product-id="{{ product.id }}">
+            <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}">
+            <h2>{{ product.title }}</h2>
+            <p class="product-price">{{ product.price | money }}</p>
+            
+            {% if product.variants.size > 1 %}
+                <div class="variant-selection">
+                    <label for="variant-select-{{ product.id }}">Select variant:</label>
+                    <select id="variant-select-{{ product.id }}" class="variant-select" data-product-id="{{ product.id }}">
+                        {% for variant in product.variants %}
+                            <option value="{{ variant.id }}" 
+                                    data-price="{{ variant.price | money }}"
+                                    data-available="{{ variant.available }}"
+                                    {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                                {{ variant.title }} - {{ variant.price | money }}
+                                {% unless variant.available %} (Sold out){% endunless %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+            
+            {%form 'product', product %}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" class="variant-id-input">
+                <button type="submit" class="add-to-cart-btn" 
+                        {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+                    {% if product.selected_or_first_available_variant.available %}
+                        Add to cart
+                    {% else %}
+                        Sold out
+                    {% endif %}
+                </button>
+            {% endform %}
+        </div>
+    </product-page>
+{% endfor %}
+</div>
+
+{% comment %} Product Recommendations Section {% endcomment %}
+{% if product %}
+    {% render 'product-recommendations', product: product %}
+{% endif %}
+
+<script src="{{ 'product.js' | asset_url }}"></script>
+
+<style>
+.product-item {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.variant-selection {
+    margin: 15px 0;
+}
+
+.variant-selection label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.variant-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.add-to-cart-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.add-to-cart-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0;
+}
+</style>

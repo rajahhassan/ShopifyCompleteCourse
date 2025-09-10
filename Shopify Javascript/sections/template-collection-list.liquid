@@ -1,0 +1,193 @@
+<div class="collection-list">
+    <div class="collection-list-container">
+        <h2 class="section-title">{{ section.settings.heading | default: 'Shop by Category' }}</h2>
+        
+        <div class="collections-grid">
+            {% for collection in collections limit: section.settings.collections_to_show %}
+                {% unless collection.handle == 'all' %}
+                    <div class="collection-card">
+                        <a href="{{ collection.url }}" class="collection-link">
+                            <div class="collection-image">
+                                {% if collection.featured_image %}
+                                    <img src="{{ collection.featured_image | image_url: width: 400 }}" 
+                                         alt="{{ collection.title | escape }}"
+                                         loading="lazy">
+                                {% else %}
+                                    <div class="no-image">
+                                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21,15 16,10 5,21"></polyline>
+                                        </svg>
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="collection-overlay">
+                                    <h3 class="collection-title">{{ collection.title }}</h3>
+                                    <p class="collection-count">{{ collection.products_count }} products</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endunless %}
+            {% endfor %}
+        </div>
+        
+        {% if collections.size > section.settings.collections_to_show %}
+            <div class="section-footer">
+                <a href="/collections" class="view-all-collections-btn">View All Collections</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.collection-list {
+    padding: 60px 0;
+    background: white;
+}
+
+.collection-list-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 50px 0;
+}
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.collection-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.collection-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.collection-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+}
+
+.collection-image {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.collection-card:hover .collection-image img {
+    transform: scale(1.05);
+}
+
+.no-image {
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collection-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    padding: 30px 20px 20px;
+    text-align: center;
+}
+
+.collection-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.collection-count {
+    font-size: 16px;
+    margin: 0;
+    opacity: 0.9;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.section-footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.view-all-collections-btn {
+    display: inline-block;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.view-all-collections-btn:hover {
+    background: #555;
+    color: white;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .collection-list {
+        padding: 40px 0;
+    }
+    
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    
+    .collections-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .collection-image {
+        height: 200px;
+    }
+    
+    .collection-title {
+        font-size: 20px;
+    }
+    
+    .collection-count {
+        font-size: 14px;
+    }
+}
+</style>

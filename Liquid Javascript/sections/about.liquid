@@ -1,0 +1,925 @@
+{% comment %}
+  About Section
+  Features: Complete about page with hero, story, values, and team
+{% endcomment %}
+
+<section class="about" id="about">
+  <div class="about__container">
+    <!-- Hero Section -->
+    <div class="about__hero">
+      {% if section.settings.background_image != blank %}
+        <div class="about__hero-bg">
+          <img 
+            src="{{ section.settings.background_image | image_url: width: 1920 }}" 
+            alt="{{ section.settings.background_image.alt | escape }}"
+            class="about__hero-img"
+            loading="eager"
+          >
+          <div class="about__hero-overlay" style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+        </div>
+      {% endif %}
+      
+      <div class="about__hero-content">
+        <h1 class="about__hero-title">{{ section.settings.title | default: 'pages.about.title' | t }}</h1>
+        <p class="about__hero-subtitle">{{ section.settings.subtitle | default: 'pages.about.subtitle' | t }}</p>
+      </div>
+    </div>
+
+    <!-- Story Section -->
+    {% if section.settings.show_story %}
+      <div class="about__story">
+        <div class="about__story-wrapper">
+          {% if section.settings.story_image != blank and section.settings.image_position == 'left' %}
+            <div class="about__story-image">
+              <img 
+                src="{{ section.settings.story_image | image_url: width: 600 }}" 
+                alt="{{ section.settings.story_image.alt | escape }}"
+                class="about__story-img"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+
+          <div class="about__story-content">
+            {% if section.settings.story_heading != blank %}
+              <h2 class="about__story-heading">{{ section.settings.story_heading }}</h2>
+            {% endif %}
+            
+            <div class="about__story-text">
+              {{ section.settings.story_content }}
+            </div>
+
+            {% if section.settings.show_stats %}
+              <div class="about__stats">
+                {% if section.settings.stat_1_value != blank %}
+                  <div class="about__stat">
+                    <div class="about__stat-value">{{ section.settings.stat_1_value }}</div>
+                    <div class="about__stat-label">{{ section.settings.stat_1_label }}</div>
+                  </div>
+                {% endif %}
+                {% if section.settings.stat_2_value != blank %}
+                  <div class="about__stat">
+                    <div class="about__stat-value">{{ section.settings.stat_2_value }}</div>
+                    <div class="about__stat-label">{{ section.settings.stat_2_label }}</div>
+                  </div>
+                {% endif %}
+                {% if section.settings.stat_3_value != blank %}
+                  <div class="about__stat">
+                    <div class="about__stat-value">{{ section.settings.stat_3_value }}</div>
+                    <div class="about__stat-label">{{ section.settings.stat_3_label }}</div>
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if section.settings.story_image != blank and section.settings.image_position == 'right' %}
+            <div class="about__story-image">
+              <img 
+                src="{{ section.settings.story_image | image_url: width: 600 }}" 
+                alt="{{ section.settings.story_image.alt | escape }}"
+                class="about__story-img"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Values Section -->
+    {% if section.settings.show_values %}
+      <div class="about__values">
+        {% if section.settings.values_heading != blank %}
+          <h2 class="about__values-title">{{ section.settings.values_heading }}</h2>
+        {% endif %}
+
+        <div class="about__values-grid">
+          {% for block in section.blocks %}
+            {% if block.type == 'value' %}
+              <div class="about__value" {{ block.shopify_attributes }}>
+                <div class="about__value-icon">
+                  {% case block.settings.icon %}
+                    {% when 'star' %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                      </svg>
+                    {% when 'lightbulb' %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1z"></path>
+                        <path d="M12 2C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"></path>
+                      </svg>
+                    {% when 'heart' %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    {% when 'shield' %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      </svg>
+                    {% when 'users' %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                      </svg>
+                    {% when 'award' %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="8" r="6"></circle>
+                        <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+                      </svg>
+                    {% else %}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"></circle>
+                      </svg>
+                  {% endcase %}
+                </div>
+                
+                <h3 class="about__value-title">{{ block.settings.title }}</h3>
+                <p class="about__value-description">{{ block.settings.description }}</p>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Team Section -->
+    {% if section.settings.show_team %}
+      <div class="about__team">
+        {% if section.settings.team_heading != blank %}
+          <h2 class="about__team-title">{{ section.settings.team_heading }}</h2>
+        {% endif %}
+
+        <div class="about__team-grid">
+          {% comment %} Demo team members - in real implementation, this would come from metafields or blocks {% endcomment %}
+          {% for i in (1..4) %}
+            <div class="about__team-member">
+              <div class="about__team-image">
+                {% if section.settings.show_team_images %}
+                  <img 
+                    src="{{ 'team-placeholder.jpg' | asset_url }}" 
+                    alt="Team Member {{ i }}"
+                    class="about__team-img"
+                    loading="lazy"
+                  >
+                {% else %}
+                  <div class="about__team-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                {% endif %}
+              </div>
+              
+              <div class="about__team-content">
+                <h3 class="about__team-name">Team Member {{ i }}</h3>
+                <p class="about__team-role">Role</p>
+                <p class="about__team-bio">Brief description of the team member and their contributions.</p>
+                
+                {% if section.settings.show_social_links %}
+                  <div class="about__team-social">
+                    <a href="#" class="about__team-social-link" aria-label="LinkedIn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                      </svg>
+                    </a>
+                    <a href="#" class="about__team-social-link" aria-label="Twitter">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                      </svg>
+                    </a>
+                    <a href="#" class="about__team-social-link" aria-label="Email">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                      </svg>
+                    </a>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-background);
+  }
+
+  .about__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  /* Hero Section */
+  .about__hero {
+    position: relative;
+    padding: var(--spacing-4xl) 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .about__hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .about__hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about__hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .about__hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .about__hero-title {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-lg);
+    line-height: 1.2;
+  }
+
+  .about__hero-subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-light);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Story Section */
+  .about__story {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-background-light);
+  }
+
+  .about__story-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-4xl);
+    align-items: center;
+  }
+
+  .about__story-image {
+    position: relative;
+  }
+
+  .about__story-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about__story-content {
+    padding: var(--spacing-xl);
+  }
+
+  .about__story-heading {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-xl);
+    line-height: 1.2;
+  }
+
+  .about__story-text {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .about__story-text h1,
+  .about__story-text h2,
+  .about__story-text h3,
+  .about__story-text h4,
+  .about__story-text h5,
+  .about__story-text h6 {
+    color: var(--color-text);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .about__story-text p {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .about__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+  }
+
+  .about__stat {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: var(--color-background);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .about__stat-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .about__stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* Values Section */
+  .about__values {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-background);
+  }
+
+  .about__values-title {
+    text-align: center;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-3xl);
+  }
+
+  .about__values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .about__value {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    background: var(--color-background-light);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border-light);
+    transition: all var(--transition-normal);
+  }
+
+  .about__value:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+  }
+
+  .about__value-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-lg);
+    transition: all var(--transition-normal);
+  }
+
+  .about__value:hover .about__value-icon {
+    background: var(--color-primary-dark);
+    transform: scale(1.1);
+  }
+
+  .about__value-icon svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 1.5;
+  }
+
+  .about__value-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-md);
+  }
+
+  .about__value-description {
+    font-size: var(--font-size-base);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Team Section */
+  .about__team {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-background-light);
+  }
+
+  .about__team-title {
+    text-align: center;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-3xl);
+  }
+
+  .about__team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .about__team-member {
+    background: var(--color-background);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border-light);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    text-align: center;
+  }
+
+  .about__team-member:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+  }
+
+  .about__team-image {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--color-background-light);
+  }
+
+  .about__team-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+
+  .about__team-member:hover .about__team-img {
+    transform: scale(1.05);
+  }
+
+  .about__team-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+  }
+
+  .about__team-placeholder svg {
+    width: 80px;
+    height: 80px;
+    stroke-width: 1;
+  }
+
+  .about__team-content {
+    padding: var(--spacing-xl);
+  }
+
+  .about__team-name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin: 0 0 var(--spacing-sm);
+  }
+
+  .about__team-role {
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    margin: 0 0 var(--spacing-md);
+  }
+
+  .about__team-bio {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0 0 var(--spacing-lg);
+  }
+
+  .about__team-social {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+
+  .about__team-social-link {
+    width: 36px;
+    height: 36px;
+    background: var(--color-background-light);
+    color: var(--color-text-light);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+  }
+
+  .about__team-social-link:hover {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    transform: scale(1.1);
+  }
+
+  .about__team-social-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .about__hero {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .about__hero-title {
+      font-size: var(--font-size-3xl);
+    }
+
+    .about__hero-subtitle {
+      font-size: var(--font-size-lg);
+    }
+
+    .about__story {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .about__story-wrapper {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+    }
+
+    .about__story-content {
+      padding: 0;
+    }
+
+    .about__story-heading {
+      font-size: var(--font-size-2xl);
+    }
+
+    .about__story-text {
+      font-size: var(--font-size-base);
+    }
+
+    .about__story-img {
+      height: 300px;
+    }
+
+    .about__stats {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    .about__stat {
+      padding: var(--spacing-md);
+    }
+
+    .about__stat-value {
+      font-size: var(--font-size-2xl);
+    }
+
+    .about__values {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .about__values-title {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .about__values-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-xl);
+    }
+
+    .about__value {
+      padding: var(--spacing-xl);
+    }
+
+    .about__value-icon {
+      width: 60px;
+      height: 60px;
+    }
+
+    .about__value-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .about__value-title {
+      font-size: var(--font-size-lg);
+    }
+
+    .about__team {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .about__team-title {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .about__team-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-xl);
+    }
+
+    .about__team-content {
+      padding: var(--spacing-lg);
+    }
+
+    .about__team-name {
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about__stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "About",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Section"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "About Us"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Learn more about our story and mission"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "label": "Overlay opacity",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Story Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_story",
+      "label": "Show story section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Story heading",
+      "default": "Our Story"
+    },
+    {
+      "type": "richtext",
+      "id": "story_content",
+      "label": "Story content",
+      "default": "<p>We are passionate about creating amazing products that make a difference in people's lives.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show statistics",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Statistic 1 value",
+      "default": "10+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Statistic 1 label",
+      "default": "Years Experience"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Statistic 2 value",
+      "default": "1000+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Statistic 2 label",
+      "default": "Happy Customers"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Statistic 3 value",
+      "default": "50+"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Statistic 3 label",
+      "default": "Products"
+    },
+    {
+      "type": "header",
+      "content": "Values Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_values",
+      "label": "Show values section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "values_heading",
+      "label": "Values heading",
+      "default": "Our Values"
+    },
+    {
+      "type": "header",
+      "content": "Team Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_team",
+      "label": "Show team section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "team_heading",
+      "label": "Team heading",
+      "default": "Meet Our Team"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_team_images",
+      "label": "Show team member images",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_links",
+      "label": "Show social media links",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quality"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "We never compromise on quality"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "lightbulb",
+              "label": "Lightbulb"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "users",
+              "label": "Users"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            }
+          ],
+          "default": "star"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Quality",
+            "description": "We never compromise on quality",
+            "icon": "star"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Innovation",
+            "description": "Always pushing boundaries",
+            "icon": "lightbulb"
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Customer First",
+            "description": "Your satisfaction is our priority",
+            "icon": "heart"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

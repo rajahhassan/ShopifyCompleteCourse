@@ -1,0 +1,63 @@
+:root {
+  --heading-font: "Integral CF", sans-serif;
+  --body-font: "Satoshi";
+  --faded-black-color: rgba(0, 0, 0, 0.6);
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+
+.hero__heading {
+  font-size: 64px;
+  line-height: 1;
+  max-width: 577px;
+}
+
+.hero__paragraph {
+  font-size: 16px;
+  line-height: 1.375;
+  color: var(--faded-black-color);
+  max-width: 545px;
+}
+
+.hero__button {
+  cursor: pointer;
+  padding: 16px 64px 16px 64px;
+  border-radius: 62px;
+  background-color: black;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  display: block;
+  width: fit-content;
+  border: solid 1px transparent;
+}
+.hero__button:hover {
+  background-color: white;
+  color: black;
+  border: 1px solid black;
+}
+
+.hero__stat__number {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.hero__stat__subtitle {
+  font-size: 16px;
+  color: var(--faded-black-color);
+}

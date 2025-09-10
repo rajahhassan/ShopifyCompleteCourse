@@ -1,0 +1,113 @@
+<div class="hero-banner">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title">{{ section.settings.heading | default: 'Welcome to ' | append: shop.name }}</h1>
+            <p class="hero-subtitle">{{ section.settings.subheading | default: 'Discover amazing products' }}</p>
+            {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+                <a href="{{ section.settings.button_url }}" class="hero-button">
+                    {{ section.settings.button_text }}
+                </a>
+            {% endif %}
+        </div>
+        {% if section.settings.hero_image %}
+            <div class="hero-image">
+                <img src="{{ section.settings.hero_image | image_url: width: 800 }}" 
+                     alt="{{ section.settings.heading | escape }}"
+                     loading="eager">
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.hero-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 0;
+    margin-bottom: 60px;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero-content {
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    margin: 0 0 30px 0;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.hero-button {
+    display: inline-block;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    color: #667eea;
+    text-decoration: none;
+}
+
+.hero-image {
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    .hero-banner {
+        padding: 60px 0;
+    }
+    
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .hero-subtitle {
+        font-size: 18px;
+    }
+    
+    .hero-button {
+        padding: 14px 28px;
+        font-size: 16px;
+    }
+}
+</style>

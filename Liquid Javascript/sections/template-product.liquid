@@ -1,0 +1,8 @@
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+
+    <div>{{product.title}}</div>
+    <img src="{{product.featured_image | img_url: 'medium'}}" alt="{{product.title}}">
+    <p>{{product.price | money}}</p>
+    <p>{{product.description}}</p>
+    <a href="{{product.url}}">View Product</a>
+</div>

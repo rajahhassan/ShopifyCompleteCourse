@@ -1,0 +1,53 @@
+{% comment %} Feeding liquid to js method for any api calls {% endcomment %}
+
+<script>
+const productVariants = [];
+{% assign product =allProducts['the-complete-snowboard'] %}
+{% for variant in product.variants %}
+    productVariants.push({
+        id: variant.id,
+        title: variant.title,
+        price: variant.price,
+    });
+{% endfor %}
+
+</script>
+
+{% comment %} AJAX Api call with shopify AJAX for Cart {% endcomment %}
+
+
+<script>
+fetch('/cart.js')
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+    });
+</script>
+
+
+{% comment %} AJAX Api call with shopify AJAX for products {% endcomment %}
+
+<script>
+fetch(window.Shopify.routes.root + 'products/the-complete-snowboard.json')
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+    });
+</script>
+<custom-component color="{{settings.color_text}}">
+
+<h1 style="color:red" id="welcome-text">Welcome to the shopify course</h1>
+</custom-component>
+
+{% comment %} Javascript Usage {% endcomment %}
+
+<form onsubmit="alert('Form submitted on {{template.name}}');">
+<input type="text" name="name" placeholder="Name">
+<input type="email" name="email" placeholder="Email">
+<input type="submit" value="Submit">    
+</form>
+
+
+
+
+

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css/core-styles.css" />
+    <link rel="stylesheet" href="assets/fonts/font-faces.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/media-queries.css" />
+    <title>Responsive Design Module</title>
+  </head>
+
+  <body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="container">
+        <p class="announcement-text">
+          Sign up and get 20% off to your first order.
+          <a href="#" class="signup-link">Sign Up Now</a>
+        </p>
+        <button class="close-btn">×</button>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+      <div class="container">
+        <div class="header__inner">
+          <div class="header__left">
+            <div class="logo">SHOP.CO</div>
+          </div>
+
+          <nav class="header__nav">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="#" class="nav-link"
+                  >Shop <span class="dropdown-arrow">▼</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">On Sale</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">New Arrivals</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">Brands</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header__right">
+            <!-- Search bar and icons removed -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__left">
+            <div class="hero__top-left">
+              <h1 class="hero__heading">
+                Find Clothes That Matches Your Style
+              </h1>
+              <p class="hero__paragraph">
+                Browse through our diverse range of meticulously crafted
+                garments, designed to bring out your individuality and cater to
+                your sense of style.
+              </p>
+              <button href="#" class="hero__button">Shop Now</button>
+            </div>
+
+            <div class="hero__stats">
+              <div class="hero__stat">
+                <div class="hero__stat__number">200+</div>
+                <div class="hero__stat__subtitle">International Brands</div>
+              </div>
+              <div class="hero__stat-divider"></div>
+              <div class="hero__stat">
+                <div class="hero__stat__number">2,000+</div>
+                <div class="hero__stat__subtitle">High-Quality Products</div>
+              </div>
+              <div class="hero__stat-divider"></div>
+              <div class="hero__stat">
+                <div class="hero__stat__number">30,000+</div>
+                <div class="hero__stat__subtitle">Happy Customers</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__right">
+            <img
+              class="hero__icon-small-star"
+              src="assets/icons/small-star.svg"
+              alt="Small Star"
+            />
+            <img
+              class="hero__icon-big-star"
+              src="assets/icons/big-star.svg"
+              alt="Big Star"
+            />
+            <img
+              class="hero__image"
+              src="assets/images/hero-section/cropped-hero-image.png"
+              alt="Models Wearing Our Clothes"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Logos Section -->
+    <section class="brands">
+      <div class="container">
+        <div class="brands__inner">
+          <img
+            src="assets/images/logos/versace.png"
+            alt="Versace"
+            class="brand-logo"
+          />
+          <img
+            src="assets/images/logos/zara.png"
+            alt="Zara"
+            class="brand-logo"
+          />
+          <img
+            src="assets/images/logos/gucci.png"
+            alt="Gucci"
+            class="brand-logo"
+          />
+          <img
+            src="assets/images/logos/prada.png"
+            alt="Prada"
+            class="brand-logo"
+          />
+          <img
+            src="assets/images/logos/calvin-klein.png"
+            alt="Calvin Klein"
+            class="brand-logo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section">
+      <div class="container">
+        <h2 class="section-heading">NEW ARRIVALS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/t-shirt-with-tape-details.png"
+                alt="T-shirt with Tape Details"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">T-shirt with Tape Details</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.5/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$120</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/skinny-jeans.png"
+                alt="Skinny Fit Jeans"
+              />
+              <div class="discount-badge">-30%</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Skinny Fit Jeans</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">3.5/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$240</span>
+                <span class="original-price">$260</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/checkered-shirt.png"
+                alt="Checkered Shirt"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Checkered Shirt</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.5/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$180</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/striped-t-shirt.png"
+                alt="Sleeve Striped T-shirt"
+              />
+              <div class="discount-badge">-30%</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Sleeve Striped T-shirt</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.5/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$130</span>
+                <span class="original-price">$160</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view-all-container">
+          <button class="view-all-btn">View All</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section">
+      <div class="container">
+        <h2 class="section-heading">TOP SELLING</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/striped-t-shirt.png"
+                alt="Vertical Striped Shirt"
+              />
+              <div class="discount-badge">-30%</div>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Vertical Striped Shirt</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">5.0/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$212</span>
+                <span class="original-price">$232</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/checkered-shirt.png"
+                alt="Courage Graphic T-shirt"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Courage Graphic T-shirt</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.0/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$145</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/skinny-jeans.png"
+                alt="Loose Fit Bermuda Shorts"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Loose Fit Bermuda Shorts</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">3.0/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$80</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <img
+                src="assets/images/products/t-shirt-with-tape-details.png"
+                alt="Faded Skinny Jeans"
+              />
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Faded Skinny Jeans</h3>
+              <div class="product-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.5/5</span>
+              </div>
+              <div class="product-price">
+                <span class="current-price">$210</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view-all-container">
+          <button class="view-all-btn">View All</button>
+        </div>
+      </div>
+    </section>
+
+  <!-- BROWSE BY DRESS STYLE Section -->
+  <section class="styles-section">
+    <div class="container">
+      <h2 class="section-heading">BROWSE BY DRESS STYLE</h2>
+      <div class="styles-grid">
+        <div class="style-card">
+          <div class="style-image">
+            <img src="assets/images/styles/casual.png" alt="Casual Style">
+          </div>
+          <div class="style-label">Casual</div>
+        </div>
+        <div class="style-card">
+          <div class="style-image">
+            <img src="assets/images/styles/formal.png" alt="Formal Style">
+          </div>
+          <div class="style-label">Formal</div>
+        </div>
+        <div class="style-card">
+          <div class="style-image">
+            <img src="assets/images/styles/party.png" alt="Party Style">
+          </div>
+          <div class="style-label">Party</div>
+        </div>
+        <div class="style-card">
+          <div class="style-image">
+            <img src="assets/images/styles/gym.png" alt="Gym Style">
+          </div>
+          <div class="style-label">Gym</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

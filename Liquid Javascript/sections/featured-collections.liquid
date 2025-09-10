@@ -1,0 +1,207 @@
+{% comment %}
+  Featured Collections Section
+  Features: Display featured collections with images and links
+{% endcomment %}
+
+<section class="featured-collections" id="featured-collections">
+  <div class="featured-collections__container">
+    {% if section.settings.title != blank %}
+      <h2 class="featured-collections__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="featured-collections__grid">
+      {% for collection in collections limit: section.settings.collections_to_show %}
+        <div class="featured-collections__item">
+          <a href="{{ collection.url }}" class="featured-collections__link">
+            <div class="featured-collections__image-container">
+              {% if collection.featured_image %}
+                <img 
+                  src="{{ collection.featured_image | image_url: width: 400 }}" 
+                  alt="{{ collection.title | escape }}"
+                  class="featured-collections__image"
+                  loading="lazy"
+                >
+              {% else %}
+                <div class="featured-collections__placeholder">
+                  <svg class="featured-collections__placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21,15 16,10 5,21"></polyline>
+                  </svg>
+                </div>
+              {% endif %}
+              <div class="featured-collections__overlay">
+                <span class="featured-collections__count">
+                  {{ collection.products_count }} 
+                  {% if collection.products_count == 1 %}{{ 'collections.general.product'  }}{% else %}{{ 'collections.general.products'  }}{% endif %}
+                </span>
+              </div>
+            </div>
+            <h3 class="featured-collections__name">{{ collection.title }}</h3>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured-collections {
+    padding: 80px 0;
+    background: #f8f9fa;
+  }
+
+  .featured-collections__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .featured-collections__title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 3rem;
+  }
+
+  .featured-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .featured-collections__item {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .featured-collections__item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .featured-collections__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .featured-collections__image-container {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .featured-collections__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .featured-collections__item:hover .featured-collections__image {
+    transform: scale(1.05);
+  }
+
+  .featured-collections__placeholder {
+    width: 100%;
+    height: 100%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .featured-collections__placeholder-icon {
+    width: 48px;
+    height: 48px;
+    color: #6c757d;
+  }
+
+  .featured-collections__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .featured-collections__item:hover .featured-collections__overlay {
+    opacity: 1;
+  }
+
+  .featured-collections__count {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .featured-collections__name {
+    padding: 20px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .featured-collections {
+      padding: 60px 0;
+    }
+
+    .featured-collections__title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .featured-collections__grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .featured-collections__image-container {
+      height: 200px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured Collections"
+    },
+    {
+      "type": "range",
+      "id": "collections_to_show",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Number of collections to show",
+      "default": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collections"
+    }
+  ]
+}
+{% endschema %}

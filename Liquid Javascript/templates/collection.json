@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {
+        "show_collection_image": true,
+        "show_collection_description": true,
+        "collection_image_height": "medium"
+      }
+    },
+    "collection-products": {
+      "type": "collection-products",
+      "settings": {
+        "products_per_page": 12,
+        "show_vendor": true,
+        "show_rating": true,
+        "show_quick_view": true,
+        "grid_columns_desktop": 4,
+        "grid_columns_tablet": 3,
+        "grid_columns_mobile": 2
+      }
+    },
+    "collection-pagination": {
+      "type": "collection-pagination",
+      "settings": {
+        "show_page_numbers": true,
+        "show_previous_next": true
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "collection-products",
+    "collection-pagination"
+  ]
+}

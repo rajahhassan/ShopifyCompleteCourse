@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Components</title>
+</head>
+<style>
+    span{
+        color: red;
+    }
+    web-component{
+        background-color: lightblue;
+    }
+
+</style>
+<body>
+    <web-component text="Check web-component">
+        <template>
+            <h1>This is a template</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos.</p>
+        </template>
+<span slot="slot-1">This is a web component slotted 2</span>
+<span slot="slot-2">This is a span slotted 2</span>
+    </web-component>
+
+    <form action="https://www.google.com">
+        <button is="custom-button" link="https://www.google.com">Press the button</button>
+
+        <a is="custom-link" href="https://www.google.com">Go to Google confirm</a>
+    </form>
+
+
+
+    <!-- <script>
+const webComponent = document.querySelector("web-component");
+webComponent.addEventListener("special", (event) => {
+    console.log("Special event triggered");
+});
+    </script> -->
+        <script src="componnet.js"></script>
+        <script src="button.js"></script>
+        <script src="link.js"></script>
+        <script type="module" src="index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,655 @@
+{% comment %}
+  Product Info Section
+  Features: Product details, pricing, variants, add to cart, and sharing
+{% endcomment %}
+
+<section class="product-info" id="product-info">
+  <div class="product-info__container">
+    <div class="product-info__content">
+      <!-- Breadcrumbs -->
+      <nav class="product-info__breadcrumbs" aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="breadcrumb__link">{{ 'general.navigation.home' | t }}</a>
+          </li>
+          <li class="breadcrumb__item">
+            <a href="{{ routes.collections_url }}" class="breadcrumb__link">{{ 'general.navigation.collections' | t }}</a>
+          </li>
+          {% if collection %}
+            <li class="breadcrumb__item">
+              <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
+            </li>
+          {% endif %}
+          <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+            {{ product.title }}
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Product Header -->
+      <div class="product-info__header">
+        {% if section.settings.show_vendor and product.vendor != blank %}
+          <div class="product-info__vendor">{{ product.vendor }}</div>
+        {% endif %}
+
+        <h1 class="product-info__title">{{ product.title }}</h1>
+
+        {% if section.settings.show_sku and product.selected_or_first_available_variant.sku != blank %}
+          <div class="product-info__sku">
+            <span class="product-info__sku-label">{{ 'products.product.sku' | t }}:</span>
+            <span class="product-info__sku-value">{{ product.selected_or_first_available_variant.sku }}</span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_rating %}
+          <div class="product-info__rating">
+            <div class="product-info__stars">
+              {% for i in (1..5) %}
+                <svg class="product-info__star" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                </svg>
+              {% endfor %}
+            </div>
+            <span class="product-info__rating-count">({{ product.metafields.reviews.rating_count | default: 0 }} {{ 'products.product.reviews' | t }})</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Product Price -->
+      <div class="product-info__price">
+        {% if product.compare_at_price > product.price %}
+          <span class="product-info__price-sale">{{ product.price | money }}</span>
+          <span class="product-info__price-compare">{{ product.compare_at_price | money }}</span>
+          <span class="product-info__price-savings">
+            {{ 'products.product.save' | t }} {{ product.compare_at_price | minus: product.price | money }}
+          </span>
+        {% else %}
+          <span class="product-info__price-regular">{{ product.price | money }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Product Description -->
+      {% if product.description != blank %}
+        <div class="product-info__description">
+          {{ product.description | truncate: 200 }}
+        </div>
+      {% endif %}
+
+      <!-- Product Form -->
+      <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" class="product-info__form" id="product-form" data-cart-form>
+        <!-- Variant Selection -->
+        {% unless product.has_only_default_variant %}
+          <div class="product-info__variants">
+            {% for option in product.options_with_values %}
+              <div class="product-info__option">
+                <label for="option-{{ forloop.index0 }}" class="product-info__option-label">
+                  {{ option.name }}
+                </label>
+                <select 
+                  id="option-{{ forloop.index0 }}" 
+                  name="options[{{ option.name | escape }}]"
+                  class="form-control product-info__option-select"
+                  data-option-index="{{ forloop.index0 }}"
+                >
+                  {% for value in option.values %}
+                    <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>
+                      {{ value }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endfor %}
+          </div>
+        {% endunless %}
+
+        <!-- Quantity Selector -->
+        {% if section.settings.show_quantity_selector %}
+          <div class="product-info__quantity">
+            <label for="quantity" class="product-info__quantity-label">{{ 'products.product.quantity' | t }}</label>
+            <div class="product-info__quantity-controls">
+              <button type="button" class="product-info__quantity-btn" data-quantity-decrease>-</button>
+              <input 
+                type="number" 
+                id="quantity" 
+                name="quantity" 
+                value="1" 
+                min="1" 
+                class="product-info__quantity-input"
+                data-quantity-input
+              >
+              <button type="button" class="product-info__quantity-btn" data-quantity-increase>+</button>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Add to Cart -->
+        <div class="product-info__actions">
+          {% if product.available %}
+            <button type="submit" class="btn btn-primary btn-lg product-info__add-to-cart" id="add-to-cart">
+              <span class="product-info__add-text">{{ 'products.product.add_to_cart' | t }}</span>
+              <span class="product-info__add-loading" style="display: none;">
+                <svg class="product-info__spinner" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="60" stroke-dashoffset="60">
+                    <animate attributeName="stroke-dashoffset" dur="1s" values="60;0" repeatCount="indefinite"/>
+                  </circle>
+                </svg>
+                Adding...
+              </span>
+            </button>
+
+            {% if section.settings.show_dynamic_checkout %}
+              <div class="product-info__dynamic-checkout">
+                {{ form | payment_button }}
+              </div>
+            {% endif %}
+          {% else %}
+            <button class="btn btn-secondary btn-lg product-info__sold-out" disabled>
+              {{ 'products.product.sold_out' | t }}
+            </button>
+          {% endif %}
+        </div>
+
+        <!-- Product Availability -->
+        <div class="product-info__availability">
+          {% if product.available %}
+            <div class="product-info__available">
+              <svg class="product-info__available-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20,6 9,17 4,12"></polyline>
+              </svg>
+              <span>{{ 'products.product.in_stock' | t }}</span>
+            </div>
+          {% else %}
+            <div class="product-info__unavailable">
+              <svg class="product-info__unavailable-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+              <span>{{ 'products.product.out_of_stock' | t }}</span>
+            </div>
+          {% endif %}
+        </div>
+      </form>
+
+      <!-- Share Buttons -->
+      {% if section.settings.show_share_buttons %}
+        <div class="product-info__share">
+          <span class="product-info__share-label">{{ 'products.product.share' | t }}:</span>
+          <div class="product-info__share-buttons">
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ product.url }}" 
+               target="_blank" 
+               class="product-info__share-button product-info__share-button--facebook"
+               aria-label="Share on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://twitter.com/intent/tweet?url={{ shop.url }}{{ product.url }}&text={{ product.title | url_encode }}" 
+               target="_blank" 
+               class="product-info__share-button product-info__share-button--twitter"
+               aria-label="Share on Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+              </svg>
+            </a>
+            <a href="https://pinterest.com/pin/create/button/?url={{ shop.url }}{{ product.url }}&media={{ product.featured_image | image_url: width: 1200 }}&description={{ product.title | url_encode }}" 
+               target="_blank" 
+               class="product-info__share-button product-info__share-button--pinterest"
+               aria-label="Share on Pinterest">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-info {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .product-info__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .product-info__content {
+    max-width: 600px;
+  }
+
+  .product-info__breadcrumbs {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--spacing-sm);
+  }
+
+  .breadcrumb__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .breadcrumb__item:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--spacing-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb__link {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb__link:hover {
+    color: var(--color-primary);
+  }
+
+  .breadcrumb__item--active {
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product-info__header {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-info__vendor {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .product-info__title {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-extrabold);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.2;
+  }
+
+  .product-info__sku {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .product-info__sku-label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-light);
+  }
+
+  .product-info__sku-value {
+    font-family: monospace;
+    background: var(--color-background-light);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+    margin-left: var(--spacing-sm);
+  }
+
+  .product-info__rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .product-info__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .product-info__star {
+    width: 20px;
+    height: 20px;
+    color: var(--color-warning);
+  }
+
+  .product-info__rating-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+  }
+
+  .product-info__price {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-info__price-sale {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-danger);
+    margin-right: var(--spacing-sm);
+  }
+
+  .product-info__price-compare {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-light);
+    text-decoration: line-through;
+    margin-right: var(--spacing-sm);
+  }
+
+  .product-info__price-savings {
+    font-size: var(--font-size-sm);
+    color: var(--color-success);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .product-info__price-regular {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+  }
+
+  .product-info__description {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .product-info__form {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .product-info__variants {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-info__option {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .product-info__option-label {
+    display: block;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .product-info__option-select {
+    width: 100%;
+  }
+
+  .product-info__quantity {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-info__quantity-label {
+    display: block;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .product-info__quantity-controls {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+
+  .product-info__quantity-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--color-background);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    transition: background-color var(--transition-fast);
+  }
+
+  .product-info__quantity-btn:hover {
+    background: var(--color-background-light);
+  }
+
+  .product-info__quantity-input {
+    width: 60px;
+    height: 40px;
+    border: none;
+    text-align: center;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product-info__quantity-input:focus {
+    outline: none;
+  }
+
+  .product-info__actions {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-info__add-to-cart {
+    width: 100%;
+    position: relative;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .product-info__add-text {
+    display: inline-block;
+  }
+
+  .product-info__add-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+  }
+
+  .product-info__spinner {
+    width: 20px;
+    height: 20px;
+  }
+
+  .product-info__add-to-cart.loading .product-info__add-text {
+    display: none;
+  }
+
+  .product-info__add-to-cart.loading .product-info__add-loading {
+    display: flex;
+  }
+
+  .product-info__dynamic-checkout {
+    margin-top: var(--spacing-md);
+  }
+
+  .product-info__availability {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-info__available,
+  .product-info__unavailable {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product-info__available {
+    color: var(--color-success);
+  }
+
+  .product-info__unavailable {
+    color: var(--color-danger);
+  }
+
+  .product-info__available-icon,
+  .product-info__unavailable-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+  }
+
+  .product-info__share {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product-info__share-label {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+  }
+
+  .product-info__share-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .product-info__share-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all var(--transition-normal);
+  }
+
+  .product-info__share-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .product-info__share-button--facebook {
+    background: #1877f2;
+    color: #ffffff;
+  }
+
+  .product-info__share-button--twitter {
+    background: #1da1f2;
+    color: #ffffff;
+  }
+
+  .product-info__share-button--pinterest {
+    background: #bd081c;
+    color: #ffffff;
+  }
+
+  .product-info__share-button:hover {
+    transform: scale(1.1);
+  }
+
+  @media (max-width: 768px) {
+    .product-info__title {
+      font-size: var(--font-size-3xl);
+    }
+
+    .product-info__price-sale,
+    .product-info__price-regular {
+      font-size: var(--font-size-2xl);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('product-form');
+    const addToCartButton = document.getElementById('add-to-cart');
+    const quantityInput = document.querySelector('[data-quantity-input]');
+    const quantityDecrease = document.querySelector('[data-quantity-decrease]');
+    const quantityIncrease = document.querySelector('[data-quantity-increase]');
+
+    // Quantity controls
+    if (quantityDecrease && quantityIncrease && quantityInput) {
+      quantityDecrease.addEventListener('click', function() {
+        const currentValue = parseInt(quantityInput.value);
+        if (currentValue > 1) {
+          quantityInput.value = currentValue - 1;
+        }
+      });
+
+      quantityIncrease.addEventListener('click', function() {
+        const currentValue = parseInt(quantityInput.value);
+        quantityInput.value = currentValue + 1;
+      });
+    }
+
+    // Form submission
+    if (form && addToCartButton) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Add loading state
+        addToCartButton.classList.add('loading');
+        addToCartButton.disabled = true;
+
+        // Simulate form submission (replace with actual AJAX call)
+        setTimeout(() => {
+          addToCartButton.classList.remove('loading');
+          addToCartButton.disabled = false;
+          
+          // Show success message
+          alert('Product added to cart!');
+        }, 2000);
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Info",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "Show SKU",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_buttons",
+      "label": "Show share buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_selector",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Info"
+    }
+  ]
+}
+{% endschema %}

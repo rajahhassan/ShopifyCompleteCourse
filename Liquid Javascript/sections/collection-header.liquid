@@ -1,0 +1,241 @@
+{% comment %}
+  Collection Header Section
+  Features: Collection title, description, image, and breadcrumbs
+{% endcomment %}
+
+<section class="collection-header" id="collection-header">
+  <div class="collection-header__container">
+    <!-- Breadcrumbs -->
+    <nav class="collection-header__breadcrumbs" aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb__item">
+          <a href="{{ routes.root_url }}" class="breadcrumb__link">{{ 'general.navigation.home'  }}</a>
+        </li>
+        <li class="breadcrumb__item">
+          <a href="{{ routes.collections_url }}" class="breadcrumb__link">{{ 'general.navigation.collections'  }}</a>
+        </li>
+        <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+          {{ collection.title }}
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Collection Content -->
+    <div class="collection-header__content">
+      <div class="collection-header__text">
+        <h1 class="collection-header__title">{{ collection.title }}</h1>
+        
+        {% if section.settings.show_collection_description and collection.description != blank %}
+          <div class="collection-header__description">
+            {{ collection.description }}
+          </div>
+        {% endif %}
+
+        <div class="collection-header__meta">
+          <span class="collection-header__count">
+            {{ collection.products_count }} 
+            {% if collection.products_count == 1 %}
+              {{ 'collections.general.product'  }}
+            {% else %}
+              {{ 'collections.general.products'  }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+
+      {% if section.settings.show_collection_image and collection.featured_image %}
+        <div class="collection-header__image">
+          <img 
+            src="{{ collection.featured_image | image_url: width: 600 }}" 
+            alt="{{ collection.title | escape }}"
+            class="collection-header__image-element"
+            loading="eager"
+          >
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .collection-header {
+    background: var(--color-background-light);
+    padding: var(--spacing-4xl) 0 var(--spacing-3xl);
+  }
+
+  .collection-header__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .collection-header__breadcrumbs {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--spacing-sm);
+  }
+
+  .breadcrumb__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .breadcrumb__item:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--spacing-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb__link {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb__link:hover {
+    color: var(--color-primary);
+  }
+
+  .breadcrumb__item--active {
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .collection-header__content {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--spacing-3xl);
+    align-items: center;
+  }
+
+  .collection-header__text {
+    flex: 1;
+  }
+
+  .collection-header__title {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.1;
+  }
+
+  .collection-header__description {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .collection-header__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
+
+  .collection-header__count {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    background: var(--color-background);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .collection-header__image {
+    flex-shrink: 0;
+  }
+
+  .collection-header__image-element {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (max-width: 768px) {
+    .collection-header {
+      padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+    }
+
+    .collection-header__content {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-xl);
+      text-align: center;
+    }
+
+    .collection-header__title {
+      font-size: var(--font-size-4xl);
+    }
+
+    .collection-header__image-element {
+      width: 100%;
+      max-width: 400px;
+      height: 250px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .collection-header__title {
+      font-size: var(--font-size-3xl);
+    }
+
+    .collection-header__description {
+      font-size: var(--font-size-base);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "collection_image_height",
+      "label": "Image height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Header"
+    }
+  ]
+}
+{% endschema %}

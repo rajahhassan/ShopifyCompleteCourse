@@ -1,0 +1,346 @@
+{% comment %}
+  Modern Header Section with Schema
+  Features: Logo, Navigation, Search, Cart, Mobile Menu
+{% endcomment %}
+
+<header class="header" id="header">
+  <div class="header__container">
+    <!-- Mobile Menu Toggle -->
+    <button class="header__mobile-toggle" aria-label="{{ 'general.accessibility.menu' | t }}" data-mobile-menu-toggle>
+      <span class="hamburger">
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+      </span>
+    </button>
+
+    <!-- Logo -->
+    <div class="header__logo">
+      {% if section.settings.logo != blank %}
+        <a href="{{ routes.root_url }}" class="header__logo-link">
+          <img 
+            src="{{ section.settings.logo | image_url: width: 200 }}" 
+            alt="{{ shop.name }}"
+            class="header__logo-image"
+            width="{{ section.settings.logo_width }}"
+            height="auto"
+            loading="eager"
+          >
+        </a>
+      {% else %}
+        <a href="{{ routes.root_url }}" class="header__logo-text">
+          {{ shop.name }}
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+      <ul class="header__nav-list">
+        {% for link in linklists[section.settings.menu].links %}
+          <li class="header__nav-item">
+            <a 
+              href="{{ link.url }}" 
+              class="header__nav-link{% if link.active %} header__nav-link--active{% endif %}"
+              {% if link.current %}aria-current="page"{% endif %}
+            >
+              {{ link.title }}
+            </a>
+            
+            <!-- Dropdown for links with children -->
+            {% if link.links != blank %}
+              <ul class="header__dropdown">
+                {% for childlink in link.links %}
+                  <li class="header__dropdown-item">
+                    <a 
+                      href="{{ childlink.url }}" 
+                      class="header__dropdown-link{% if childlink.active %} header__dropdown-link--active{% endif %}"
+                      {% if childlink.current %}aria-current="page"{% endif %}
+                    >
+                      {{ childlink.title }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header__actions">
+      <!-- Search -->
+      {% if section.settings.show_search %}
+        <button class="header__search-toggle" aria-label="Toggle search" data-search-toggle>
+          <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      {% endif %}
+
+      <!-- Account -->
+      {% if section.settings.show_account %}
+        <a href="{{ routes.account_url }}" class="header__account" aria-label="{{ 'general.accessibility.account' | t }}">
+          <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      {% endif %}
+
+      <!-- Cart -->
+      <a href="{{ routes.cart_url }}" class="header__cart" aria-label="{{ 'general.accessibility.cart' | t }}">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  {% if section.settings.show_search %}
+    <div class="header__search-overlay" data-search-overlay>
+      <div class="header__search-container">
+        <form action="{{ routes.search_url }}" method="get" class="header__search-form">
+          <input 
+            type="search" 
+            name="q" 
+            placeholder="{{ section.settings.search_placeholder | default: 'general.search.placeholder' | t }}"
+            class="header__search-input"
+            autocomplete="off"
+            data-search-input
+          >
+          <button type="submit" class="header__search-submit" aria-label="{{ 'general.accessibility.search' | t }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+        </form>
+        <button class="header__search-close" data-search-close aria-label="{{ 'general.accessibility.close' | t }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  {% endif %}
+</header>
+
+<!-- Dynamic CSS for section settings -->
+<style>
+  .header {
+    background: {{ section.settings.header_bg_color | default: '#ffffff' }};
+    border-bottom: 1px solid {{ section.settings.border_color | default: '#e5e5e5' }};
+  }
+
+  .header__container {
+    height: {{ section.settings.header_height | default: '70px' }};
+  }
+
+  .hamburger__line {
+    background: {{ section.settings.text_color | default: '#333333' }};
+  }
+
+  .header__logo-link,
+  .header__logo-text {
+    color: {{ section.settings.text_color | default: '#333333' }};
+  }
+
+  .header__logo-image {
+    max-height: {{ section.settings.logo_height | default: '50px' }};
+  }
+
+  .header__nav-link {
+    color: {{ section.settings.text_color | default: '#333333' }};
+  }
+
+  .header__nav-link:hover,
+  .header__nav-link--active {
+    color: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__nav-link::after {
+    background: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__dropdown {
+    background: {{ section.settings.header_bg_color | default: '#ffffff' }};
+    border: 1px solid {{ section.settings.border_color | default: '#e5e5e5' }};
+  }
+
+  .header__dropdown-link {
+    color: {{ section.settings.text_color | default: '#333333' }};
+  }
+
+  .header__dropdown-link:hover,
+  .header__dropdown-link--active {
+    background: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__search-toggle,
+  .header__account,
+  .header__cart {
+    color: {{ section.settings.text_color | default: '#333333' }};
+  }
+
+  .header__search-toggle:hover,
+  .header__account:hover,
+  .header__cart:hover {
+    color: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__cart-count {
+    background: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__search-container {
+    background: {{ section.settings.header_bg_color | default: '#ffffff' }};
+  }
+
+  .header__search-input {
+    border: 2px solid {{ section.settings.border_color | default: '#e5e5e5' }};
+  }
+
+  .header__search-input:focus {
+    border-color: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__search-submit {
+    background: {{ section.settings.accent_color | default: '#007bff' }};
+  }
+
+  .header__search-submit:hover {
+    background: {{ section.settings.accent_color | default: '#007bff' | color_darken: 10 }};
+  }
+
+  .header__search-close {
+    color: {{ section.settings.text_color | default: '#333333' }};
+  }
+
+  @media (max-width: 768px) {
+    .header__nav {
+      background: {{ section.settings.header_bg_color | default: '#ffffff' }};
+    }
+
+    .header__nav-link {
+      border-bottom: 1px solid {{ section.settings.border_color | default: '#e5e5e5' }};
+    }
+  }
+</style>
+
+<!-- Load header JavaScript -->
+{{ 'header.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo width",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo height",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Navigation Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Header Appearance"
+    },
+    {
+      "type": "range",
+      "id": "header_height",
+      "min": 50,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Header height",
+      "default": 70
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search placeholder text",
+      "default": "Search products..."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

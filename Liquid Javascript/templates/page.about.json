@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "about": {
+      "type": "about",
+      "settings": {
+        "title": "About Us",
+        "subtitle": "Learn more about our story and mission",
+        "background_image": "",
+        "overlay_opacity": 50,
+        "show_story": true,
+        "story_heading": "Our Story",
+        "story_content": "<p>We are passionate about creating amazing products that make a difference in people's lives.</p>",
+        "image_position": "left",
+        "show_stats": true,
+        "stat_1_value": "10+",
+        "stat_1_label": "Years Experience",
+        "stat_2_value": "1000+",
+        "stat_2_label": "Happy Customers",
+        "stat_3_value": "50+",
+        "stat_3_label": "Products",
+        "show_values": true,
+        "values_heading": "Our Values",
+        "show_team": true,
+        "team_heading": "Meet Our Team",
+        "show_team_images": true,
+        "show_social_links": true
+      },
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "title": "Quality",
+            "description": "We never compromise on quality",
+            "icon": "star"
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "title": "Innovation",
+            "description": "Always pushing boundaries",
+            "icon": "lightbulb"
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "title": "Customer First",
+            "description": "Your satisfaction is our priority",
+            "icon": "heart"
+          }
+        }
+      },
+      "block_order": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ]
+    }
+  },
+  "order": [
+    "about"
+  ]
+}

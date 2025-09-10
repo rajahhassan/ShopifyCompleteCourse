@@ -1,0 +1,27 @@
+{
+    "sections": {
+        "hero-banner": {
+            "type": "hero-banner",
+            "settings": {
+                "title": "Welcome to Our Store",
+                "subtitle": "Discover amazing products",
+                "button_text": "Shop Now",
+                "button_url": "/collections/all",
+                "background_image": "",
+                "text_color": "#ffffff",
+                "overlay_opacity": 0.5
+            }
+        },
+        "featured-collections": {
+            "type": "featured-collections",
+            "settings": {
+                "title": "Featured Collections",
+                "collections_to_show": 3
+            }
+        },
+    },
+    "order": [
+        "hero-banner",
+        "featured-collections",
+    ]
+}

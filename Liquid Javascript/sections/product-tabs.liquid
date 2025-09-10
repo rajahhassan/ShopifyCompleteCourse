@@ -1,0 +1,666 @@
+{% comment %}
+  Product Tabs Section
+  Features: Product description, specifications, reviews, and shipping info tabs
+{% endcomment %}
+
+<section class="product-tabs" id="product-tabs">
+  <div class="product-tabs__container">
+    <div class="product-tabs__wrapper">
+      <!-- Tab Navigation -->
+      <nav class="product-tabs__nav" role="tablist" aria-label="Product information">
+        <button 
+          class="product-tabs__button product-tabs__button--active" 
+          role="tab" 
+          aria-selected="true" 
+          aria-controls="tab-description"
+          data-tab="description"
+          id="tab-button-description"
+        >
+          <svg class="product-tabs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10,9 9,9 8,9"></polyline>
+          </svg>
+          {{ 'products.tabs.description' | t }}
+        </button>
+
+        {% if product.metafields.custom.specifications != blank or product.variants.first.sku != blank %}
+          <button 
+            class="product-tabs__button" 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="tab-specifications"
+            data-tab="specifications"
+            id="tab-button-specifications"
+          >
+            <svg class="product-tabs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+            {{ 'products.tabs.specifications' | t }}
+          </button>
+        {% endif %}
+
+        {% if section.settings.show_reviews %}
+          <button 
+            class="product-tabs__button" 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="tab-reviews"
+            data-tab="reviews"
+            id="tab-button-reviews"
+          >
+            <svg class="product-tabs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            {{ 'products.tabs.reviews' | t }}
+            <span class="product-tabs__count" data-reviews-count>0</span>
+          </button>
+        {% endif %}
+
+        {% if section.settings.show_shipping %}
+          <button 
+            class="product-tabs__button" 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="tab-shipping"
+            data-tab="shipping"
+            id="tab-button-shipping"
+          >
+            <svg class="product-tabs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M16 3h5v5"></path>
+              <path d="M8 3H3v5"></path>
+              <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path>
+              <path d="M21 3l-7.828 7.828A4 4 0 0 0 12 13.7V22"></path>
+            </svg>
+            {{ 'products.tabs.shipping' | t }}
+          </button>
+        {% endif %}
+      </nav>
+
+      <!-- Tab Content -->
+      <div class="product-tabs__content">
+        <!-- Description Tab -->
+        <div 
+          class="product-tabs__panel product-tabs__panel--active" 
+          role="tabpanel" 
+          id="tab-description" 
+          aria-labelledby="tab-button-description"
+        >
+          <div class="product-tabs__panel-content">
+            <h3 class="product-tabs__panel-title">{{ 'products.tabs.description' | t }}</h3>
+            <div class="product-tabs__description">
+              {{ product.description }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Specifications Tab -->
+        {% if product.metafields.custom.specifications != blank or product.variants.first.sku != blank %}
+          <div 
+            class="product-tabs__panel" 
+            role="tabpanel" 
+            id="tab-specifications" 
+            aria-labelledby="tab-button-specifications"
+          >
+            <div class="product-tabs__panel-content">
+              <h3 class="product-tabs__panel-title">{{ 'products.tabs.specifications' | t }}</h3>
+              <div class="product-tabs__specifications">
+                <dl class="product-tabs__spec-list">
+                  {% if product.variants.first.sku != blank %}
+                    <div class="product-tabs__spec-item">
+                      <dt class="product-tabs__spec-term">{{ 'products.tabs.sku' | t }}</dt>
+                      <dd class="product-tabs__spec-desc">{{ product.variants.first.sku }}</dd>
+                    </div>
+                  {% endif %}
+                  
+                  {% if product.vendor != blank %}
+                    <div class="product-tabs__spec-item">
+                      <dt class="product-tabs__spec-term">{{ 'products.tabs.brand' | t }}</dt>
+                      <dd class="product-tabs__spec-desc">{{ product.vendor }}</dd>
+                    </div>
+                  {% endif %}
+                  
+                  {% if product.type != blank %}
+                    <div class="product-tabs__spec-item">
+                      <dt class="product-tabs__spec-term">{{ 'products.tabs.type' | t }}</dt>
+                      <dd class="product-tabs__spec-desc">{{ product.type }}</dd>
+                    </div>
+                  {% endif %}
+                  
+                  {% if product.metafields.custom.specifications != blank %}
+                    <div class="product-tabs__spec-item">
+                      <dt class="product-tabs__spec-term">{{ 'products.tabs.dimensions' | t }}</dt>
+                      <dd class="product-tabs__spec-desc">{{ product.metafields.custom.specifications }}</dd>
+                    </div>
+                  {% endif %}
+                  
+                  {% if product.tags.size > 0 %}
+                    <div class="product-tabs__spec-item">
+                      <dt class="product-tabs__spec-term">{{ 'products.tabs.tags' | t }}</dt>
+                      <dd class="product-tabs__spec-desc">
+                        {% for tag in product.tags %}
+                          <span class="product-tabs__tag">{{ tag }}</span>
+                        {% endfor %}
+                      </dd>
+                    </div>
+                  {% endif %}
+                </dl>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Reviews Tab -->
+        {% if section.settings.show_reviews %}
+          <div 
+            class="product-tabs__panel" 
+            role="tabpanel" 
+            id="tab-reviews" 
+            aria-labelledby="tab-button-reviews"
+          >
+            <div class="product-tabs__panel-content">
+              <h3 class="product-tabs__panel-title">{{ 'products.tabs.reviews' | t }}</h3>
+              <div class="product-tabs__reviews">
+                <div class="product-tabs__reviews-summary">
+                  <div class="product-tabs__rating">
+                    <div class="product-tabs__stars" data-rating="0">
+                      <span class="product-tabs__star">★</span>
+                      <span class="product-tabs__star">★</span>
+                      <span class="product-tabs__star">★</span>
+                      <span class="product-tabs__star">★</span>
+                      <span class="product-tabs__star">★</span>
+                    </div>
+                    <span class="product-tabs__rating-text">{{ 'products.tabs.no_reviews' | t }}</span>
+                  </div>
+                </div>
+                <div class="product-tabs__reviews-list">
+                  <p class="product-tabs__no-reviews">{{ 'products.tabs.no_reviews_text' | t }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Shipping Tab -->
+        {% if section.settings.show_shipping %}
+          <div 
+            class="product-tabs__panel" 
+            role="tabpanel" 
+            id="tab-shipping" 
+            aria-labelledby="tab-button-shipping"
+          >
+            <div class="product-tabs__panel-content">
+              <h3 class="product-tabs__panel-title">{{ 'products.tabs.shipping' | t }}</h3>
+              <div class="product-tabs__shipping">
+                <div class="product-tabs__shipping-info">
+                  <div class="product-tabs__shipping-item">
+                    <div class="product-tabs__shipping-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M16 3h5v5"></path>
+                        <path d="M8 3H3v5"></path>
+                        <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path>
+                        <path d="M21 3l-7.828 7.828A4 4 0 0 0 12 13.7V22"></path>
+                      </svg>
+                    </div>
+                    <div class="product-tabs__shipping-content">
+                      <h4 class="product-tabs__shipping-title">{{ 'products.tabs.free_shipping' | t }}</h4>
+                      <p class="product-tabs__shipping-text">{{ 'products.tabs.free_shipping_text' | t }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="product-tabs__shipping-item">
+                    <div class="product-tabs__shipping-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12,6 12,12 16,14"></polyline>
+                      </svg>
+                    </div>
+                    <div class="product-tabs__shipping-content">
+                      <h4 class="product-tabs__shipping-title">{{ 'products.tabs.delivery_time' | t }}</h4>
+                      <p class="product-tabs__shipping-text">{{ 'products.tabs.delivery_time_text' | t }}</p>
+                    </div>
+                  </div>
+                  
+                  <div class="product-tabs__shipping-item">
+                    <div class="product-tabs__shipping-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 12l2 2 4-4"></path>
+                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                        <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                        <path d="M13 12h3a2 2 0 0 1 2 2v1"></path>
+                        <path d="M9 12H6a2 2 0 0 0-2 2v1"></path>
+                      </svg>
+                    </div>
+                    <div class="product-tabs__shipping-content">
+                      <h4 class="product-tabs__shipping-title">{{ 'products.tabs.returns' | t }}</h4>
+                      <p class="product-tabs__shipping-text">{{ 'products.tabs.returns_text' | t }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-tabs {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-background);
+  }
+
+  .product-tabs__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .product-tabs__wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .product-tabs__nav {
+    display: flex;
+    border-bottom: 2px solid var(--color-border-light);
+    margin-bottom: var(--spacing-2xl);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .product-tabs__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-tabs__button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .product-tabs__button:hover {
+    color: var(--color-primary);
+    background: var(--color-background-light);
+  }
+
+  .product-tabs__button--active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    background: var(--color-background-light);
+  }
+
+  .product-tabs__icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.5;
+    flex-shrink: 0;
+  }
+
+  .product-tabs__count {
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .product-tabs__content {
+    position: relative;
+  }
+
+  .product-tabs__panel {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .product-tabs__panel--active {
+    display: block;
+  }
+
+  .product-tabs__panel-content {
+    padding: var(--spacing-xl);
+    background: var(--color-background-light);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .product-tabs__panel-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .product-tabs__description {
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .product-tabs__description h1,
+  .product-tabs__description h2,
+  .product-tabs__description h3,
+  .product-tabs__description h4,
+  .product-tabs__description h5,
+  .product-tabs__description h6 {
+    color: var(--color-text);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .product-tabs__description p {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .product-tabs__description ul,
+  .product-tabs__description ol {
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-lg);
+  }
+
+  .product-tabs__description li {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .product-tabs__spec-list {
+    display: grid;
+    gap: var(--spacing-md);
+  }
+
+  .product-tabs__spec-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-background);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .product-tabs__spec-term {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+  }
+
+  .product-tabs__spec-desc {
+    color: var(--color-text-light);
+  }
+
+  .product-tabs__tag {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--font-size-sm);
+    padding: 4px 8px;
+    border-radius: var(--border-radius-sm);
+    margin-right: var(--spacing-xs);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .product-tabs__reviews-summary {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .product-tabs__rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+
+  .product-tabs__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .product-tabs__star {
+    color: var(--color-border);
+    font-size: var(--font-size-lg);
+    transition: color var(--transition-fast);
+  }
+
+  .product-tabs__stars[data-rating="1"] .product-tabs__star:nth-child(1),
+  .product-tabs__stars[data-rating="2"] .product-tabs__star:nth-child(-n+2),
+  .product-tabs__stars[data-rating="3"] .product-tabs__star:nth-child(-n+3),
+  .product-tabs__stars[data-rating="4"] .product-tabs__star:nth-child(-n+4),
+  .product-tabs__stars[data-rating="5"] .product-tabs__star:nth-child(-n+5) {
+    color: #fbbf24;
+  }
+
+  .product-tabs__rating-text {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+  }
+
+  .product-tabs__no-reviews {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-style: italic;
+    padding: var(--spacing-2xl);
+  }
+
+  .product-tabs__shipping-info {
+    display: grid;
+    gap: var(--spacing-lg);
+  }
+
+  .product-tabs__shipping-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--color-background);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .product-tabs__shipping-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .product-tabs__shipping-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.5;
+  }
+
+  .product-tabs__shipping-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .product-tabs__shipping-text {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .product-tabs {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .product-tabs__nav {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .product-tabs__button {
+      padding: var(--spacing-md) var(--spacing-lg);
+      font-size: var(--font-size-sm);
+    }
+
+    .product-tabs__icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .product-tabs__panel-content {
+      padding: var(--spacing-lg);
+    }
+
+    .product-tabs__panel-title {
+      font-size: var(--font-size-xl);
+    }
+
+    .product-tabs__spec-item {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-sm);
+    }
+
+    .product-tabs__shipping-item {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .product-tabs__button {
+      padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .product-tabs__button span {
+      display: none;
+    }
+
+    .product-tabs__icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.product-tabs__button');
+    const tabPanels = document.querySelectorAll('.product-tabs__panel');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetTab = this.getAttribute('data-tab');
+        
+        // Remove active class from all buttons and panels
+        tabButtons.forEach(btn => {
+          btn.classList.remove('product-tabs__button--active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+        
+        tabPanels.forEach(panel => {
+          panel.classList.remove('product-tabs__panel--active');
+        });
+        
+        // Add active class to clicked button and corresponding panel
+        this.classList.add('product-tabs__button--active');
+        this.setAttribute('aria-selected', 'true');
+        
+        const targetPanel = document.getElementById(`tab-${targetTab}`);
+        if (targetPanel) {
+          targetPanel.classList.add('product-tabs__panel--active');
+        }
+        
+        // Track tab interaction
+        if (window.gtag) {
+          gtag('event', 'tab_click', {
+            'tab_name': targetTab,
+            'product_id': '{{ product.id }}'
+          });
+        }
+      });
+    });
+
+    // Keyboard navigation
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('keydown', function(e) {
+        let targetIndex = index;
+        
+        switch(e.key) {
+          case 'ArrowLeft':
+            e.preventDefault();
+            targetIndex = index > 0 ? index - 1 : tabButtons.length - 1;
+            break;
+          case 'ArrowRight':
+            e.preventDefault();
+            targetIndex = index < tabButtons.length - 1 ? index + 1 : 0;
+            break;
+          case 'Home':
+            e.preventDefault();
+            targetIndex = 0;
+            break;
+          case 'End':
+            e.preventDefault();
+            targetIndex = tabButtons.length - 1;
+            break;
+        }
+        
+        if (targetIndex !== index) {
+          tabButtons[targetIndex].focus();
+          tabButtons[targetIndex].click();
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Tabs",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Show reviews tab",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping",
+      "label": "Show shipping tab",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Tabs"
+    }
+  ]
+}
+{% endschema %}

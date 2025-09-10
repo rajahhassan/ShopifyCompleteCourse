@@ -1,0 +1,11 @@
+{
+    "sections": {
+        "product-loop": {
+            "type": "template-product",
+            "settings": {
+        
+            }
+        }
+    },
+    "order": ["product-loop"]
+}

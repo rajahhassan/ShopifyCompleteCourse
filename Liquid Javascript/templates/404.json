@@ -1,0 +1,14 @@
+{
+    "name":"404",
+    "sections": {
+        "404": {
+            "type":"404-template",
+            "name":"404",
+            "settings": {
+            }
+        }
+    },
+    "order": [
+        "404"
+    ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Shopping Cart</h1>
+           <product-element id="1" name="Checkered Shirt" price="100" description="A checkered shirt is a type of shirt that has a checkered pattern. It is a popular shirt that is worn by many people." quantity="1" image="assets/images/checkered-shirt.png"></product-element>
+           <product-element id="2" name="Skinny Jeans" price="200" description="A skinny jeans is a type of jeans that is tight around the legs. It is a popular jeans that is worn by many people." quantity="1" image="assets/images/skinny-jeans.png"></product-element>
+           <product-element id="3" name="Striped T-Shirt" price="300" description="A striped t-shirt is a type of t-shirt that has a striped pattern. It is a popular t-shirt that is worn by many people." quantity="1" image="assets/images/striped-t-shirt.png"></product-element>
+           <product-element id="4" name="T-Shirt with Tape Details" price="400" description="A t-shirt with tape details is a type of t-shirt that has tape details. It is a popular t-shirt that is worn by many people." quantity="1" image="assets/images/t-shirt-with-tape-details.png"></product-element>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-display" style="display: none;">
+        <h3>Shopping Cart</h3>
+        <cart-items></cart-items>
+        <div id="cart-total">Total: $0.00</div>
+    </div>
+
+    <script type="module" src="Js/index.js"></script>
+</body>
+</html>

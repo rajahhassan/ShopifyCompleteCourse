@@ -1,0 +1,33 @@
+<html>
+    <div>
+        <h1 style="font-weight: bold; text-align: center;">Form Submission</h1>
+        <form style="display: flex; flex-direction: column; width: 300px; margin: auto;" action="/submit" method="post">
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName">
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName">
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password">
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob">
+    <label>Insurance</label>
+    <input type="radio" id="insuranceYes" name="insurance" value="yes">
+    <label for="insuranceYes">Yes</label>
+    <input type="radio" id="insuranceNo" name="insurance" value="no">
+    <label for="insuranceNo">No</label>
+    <label for="comments">Comments:</label>
+    <textarea id="comments" name="comments" rows="4" cols="50"></textarea>
+    <label for="country">Select your country:</label>
+    <select id="country" name="country">
+        <option value="usa">USA</option>
+        <option value="canada">Canada</option>
+        <option value="uk">UK</option>
+    </select>
+    <button type="submit">Submit</button>
+        </form>
+        </div>
+</html>

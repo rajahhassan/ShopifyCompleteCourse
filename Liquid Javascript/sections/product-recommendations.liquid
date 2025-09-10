@@ -1,0 +1,231 @@
+{% comment %}
+  Product Recommendations Section
+  Features: Related products, recently viewed, and personalized recommendations
+{% endcomment %}
+
+<section class="product-recommendations" id="product-recommendations">
+  <div class="product-recommendations__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="product-recommendations__title">{{ section.settings.heading }}</h2>
+    {% else %}
+      <h2 class="product-recommendations__title">{{ 'products.recommendations.title'  }}</h2>
+    {% endif %}
+
+    <div class="product-recommendations__grid" data-product-recommendations>
+      {% comment %} Get related products from the same collection {% endcomment %}
+      {% assign related_products = collection.products | where: 'id', product.id | first %}
+      {% if related_products %}
+        {% assign recommendations = collection.products | where: 'id', product.id | first %}
+        {% assign recommendations = collection.products | limit: section.settings.products_to_show %}
+      {% else %}
+        {% comment %} Fallback to all products if no collection context {% endcomment %}
+        {% assign recommendations = collections.all.products | limit: section.settings.products_to_show %}
+      {% endif %}
+
+      {% for product in recommendations limit: section.settings.products_to_show %}
+        {% unless product.id == product.id %}
+          <div class="product-recommendations__item">
+            {% render 'product-card', 
+              product: product, 
+              show_vendor: false, 
+              show_rating: true,
+              show_quick_view: true,
+              card_size: 'small'
+            %}
+          </div>
+        {% endunless %}
+      {% endfor %}
+
+      {% comment %} If no related products, show random products {% endcomment %}
+      {% if recommendations.size == 0 or recommendations.size == 1 %}
+        {% assign random_products = collections.all.products | sample: section.settings.products_to_show %}
+        {% for product in random_products limit: section.settings.products_to_show %}
+          <div class="product-recommendations__item">
+            {% render 'product-card', 
+              product: product, 
+              show_vendor: false, 
+              show_rating: true,
+              show_quick_view: true,
+              card_size: 'small'
+            %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- No Recommendations Message -->
+    {% if recommendations.size == 0 %}
+      <div class="product-recommendations__empty">
+        <div class="product-recommendations__empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <h3 class="product-recommendations__empty-title">{{ 'products.recommendations.no_products'  }}</h3>
+        <p class="product-recommendations__empty-text">{{ 'products.recommendations.no_products_text'  }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+          {{ 'products.recommendations.view_all_products'  }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .product-recommendations {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-background-light);
+  }
+
+  .product-recommendations__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .product-recommendations__title {
+    text-align: center;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .product-recommendations__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  .product-recommendations__item {
+    width: 100%;
+  }
+
+  .product-recommendations__empty {
+    text-align: center;
+    padding: var(--spacing-4xl) var(--spacing-lg);
+  }
+
+  .product-recommendations__empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--spacing-lg);
+    color: var(--color-text-muted);
+  }
+
+  .product-recommendations__empty-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-recommendations__empty-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .product-recommendations__empty-text {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  /* Responsive Grid */
+  @media (max-width: 992px) {
+    .product-recommendations__grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .product-recommendations {
+      padding: var(--spacing-3xl) 0;
+    }
+
+    .product-recommendations__title {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .product-recommendations__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .product-recommendations__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Track product views for better recommendations
+    const currentProduct = window.location.pathname.includes('/products/');
+    if (currentProduct) {
+      const productHandle = window.location.pathname.split('/products/')[1];
+      if (productHandle) {
+        // Store viewed product in localStorage for future recommendations
+        const viewedProducts = JSON.parse(localStorage.getItem('viewedProducts') || '[]');
+        if (!viewedProducts.includes(productHandle)) {
+          viewedProducts.unshift(productHandle);
+          // Keep only last 10 viewed products
+          if (viewedProducts.length > 10) {
+            viewedProducts.pop();
+          }
+          localStorage.setItem('viewedProducts', JSON.stringify(viewedProducts));
+        }
+      }
+    }
+
+    // Add animation to product cards when they come into view
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+        }
+      });
+    }, observerOptions);
+
+    const productCards = document.querySelectorAll('.product-recommendations .product-card');
+    productCards.forEach(card => {
+      observer.observe(card);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "label": "Number of products to show",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Recommendations"
+    }
+  ]
+}
+{% endschema %}

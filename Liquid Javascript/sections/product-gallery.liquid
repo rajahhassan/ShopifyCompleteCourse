@@ -1,0 +1,771 @@
+{% comment %}
+  Product Gallery Section
+  Features: Product image gallery with zoom, thumbnails, and lightbox
+{% endcomment %}
+
+<section class="product-gallery" id="product-gallery">
+  <div class="product-gallery__container">
+    <div class="product-gallery__wrapper">
+      <!-- Main Image Display -->
+      <div class="product-gallery__main">
+        <div class="product-gallery__image-container" data-gallery-main>
+          {% if product.featured_image %}
+            <img 
+              src="{{ product.featured_image | image_url: width: 800 }}"
+              alt="{{ product.featured_image.alt | escape }}"
+              class="product-gallery__main-image"
+              data-gallery-image
+              data-zoom-src="{{ product.featured_image | image_url: width: 1200 }}"
+              loading="eager"
+            >
+            <button class="product-gallery__zoom-btn" data-zoom-btn aria-label="Zoom image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </button>
+          {% else %}
+            <div class="product-gallery__placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21,15 16,10 5,21"></polyline>
+              </svg>
+              <span>{{ 'products.gallery.no_image'  }}</span>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Image Navigation -->
+        <div class="product-gallery__nav">
+          <button class="product-gallery__nav-btn product-gallery__nav-btn--prev" data-gallery-prev aria-label="Previous image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="15,18 9,12 15,6"></polyline>
+            </svg>
+          </button>
+          <button class="product-gallery__nav-btn product-gallery__nav-btn--next" data-gallery-next aria-label="Next image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="9,18 15,12 9,6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thumbnail Gallery -->
+      {% if product.images.size > 1 %}
+        <div class="product-gallery__thumbnails" data-gallery-thumbnails>
+          <div class="product-gallery__thumbnails-container">
+            {% for image in product.images limit: 8 %}
+              <button 
+                class="product-gallery__thumbnail {% if forloop.first %}product-gallery__thumbnail--active{% endif %}"
+                data-gallery-thumbnail
+                data-image-index="{{ forloop.index0 }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img 
+                  src="{{ image | image_url: width: 100 }}"
+                  alt="{{ image.alt | escape }}"
+                  class="product-gallery__thumbnail-image"
+                  loading="lazy"
+                >
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Image Counter -->
+      {% if product.images.size > 1 %}
+        <div class="product-gallery__counter">
+          <span class="product-gallery__current" data-gallery-current>1</span>
+          <span class="product-gallery__separator">/</span>
+          <span class="product-gallery__total" data-gallery-total>{{ product.images.size }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="product-gallery__lightbox" data-gallery-lightbox>
+    <div class="product-gallery__lightbox-overlay" data-gallery-close></div>
+    <div class="product-gallery__lightbox-content">
+      <button class="product-gallery__lightbox-close" data-gallery-close aria-label="Close lightbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="product-gallery__lightbox-image-container">
+        <img 
+          src=""
+          alt=""
+          class="product-gallery__lightbox-image"
+          data-gallery-lightbox-image
+        >
+      </div>
+      <div class="product-gallery__lightbox-nav">
+        <button class="product-gallery__lightbox-prev" data-gallery-lightbox-prev aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <button class="product-gallery__lightbox-next" data-gallery-lightbox-next aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-gallery {
+    padding: var(--spacing-2xl) 0;
+    background: var(--color-background);
+  }
+
+  .product-gallery__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .product-gallery__wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .product-gallery__main {
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .product-gallery__image-container {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--color-background-light);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border-light);
+  }
+
+  .product-gallery__main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: transform var(--transition-normal);
+  }
+
+  .product-gallery__main-image:hover {
+    transform: scale(1.02);
+  }
+
+  .product-gallery__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: var(--spacing-2xl);
+  }
+
+  .product-gallery__placeholder svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--spacing-md);
+    stroke-width: 1;
+  }
+
+  .product-gallery__placeholder span {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product-gallery__zoom-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .product-gallery__image-container:hover .product-gallery__zoom-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .product-gallery__zoom-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+  }
+
+  .product-gallery__zoom-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+  }
+
+  .product-gallery__nav {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--spacing-md);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .product-gallery__nav-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    opacity: 0;
+    transform: translateX(-10px);
+    pointer-events: auto;
+  }
+
+  .product-gallery__nav-btn--next {
+    transform: translateX(10px);
+  }
+
+  .product-gallery__image-container:hover + .product-gallery__nav .product-gallery__nav-btn {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .product-gallery__nav-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+  }
+
+  .product-gallery__nav-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+  }
+
+  .product-gallery__thumbnails {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .product-gallery__thumbnails-container {
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    padding: var(--spacing-xs) 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .product-gallery__thumbnails-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-gallery__thumbnail {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    background: none;
+    padding: 0;
+  }
+
+  .product-gallery__thumbnail:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .product-gallery__thumbnail--active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+
+  .product-gallery__thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-gallery__counter {
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product-gallery__current {
+    color: var(--color-primary);
+  }
+
+  .product-gallery__separator {
+    margin: 0 var(--spacing-xs);
+  }
+
+  /* Lightbox Styles */
+  .product-gallery__lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+  }
+
+  .product-gallery__lightbox--active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .product-gallery__lightbox-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .product-gallery__lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-gallery__lightbox-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    z-index: 1;
+  }
+
+  .product-gallery__lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+
+  .product-gallery__lightbox-close svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+  }
+
+  .product-gallery__lightbox-image-container {
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-gallery__lightbox-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+  }
+
+  .product-gallery__lightbox-nav {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--spacing-lg);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .product-gallery__lightbox-prev,
+  .product-gallery__lightbox-next {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    pointer-events: auto;
+  }
+
+  .product-gallery__lightbox-prev:hover,
+  .product-gallery__lightbox-next:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+
+  .product-gallery__lightbox-prev svg,
+  .product-gallery__lightbox-next svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .product-gallery__wrapper {
+      max-width: 100%;
+    }
+
+    .product-gallery__thumbnails-container {
+      justify-content: center;
+    }
+
+    .product-gallery__thumbnail {
+      width: 60px;
+      height: 60px;
+    }
+
+    .product-gallery__nav {
+      padding: 0 var(--spacing-sm);
+    }
+
+    .product-gallery__nav-btn {
+      width: 36px;
+      height: 36px;
+    }
+
+    .product-gallery__nav-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .product-gallery__lightbox-content {
+      max-width: 95vw;
+      max-height: 95vh;
+    }
+
+    .product-gallery__lightbox-close {
+      top: -40px;
+      width: 36px;
+      height: 36px;
+    }
+
+    .product-gallery__lightbox-prev,
+    .product-gallery__lightbox-next {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .product-gallery__thumbnail {
+      width: 50px;
+      height: 50px;
+    }
+
+    .product-gallery__nav-btn {
+      width: 32px;
+      height: 32px;
+    }
+
+    .product-gallery__nav-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    class ProductGallery {
+      constructor() {
+        this.currentIndex = 0;
+        this.images = [];
+        this.mainImage = document.querySelector('[data-gallery-main] img');
+        this.thumbnails = document.querySelectorAll('[data-gallery-thumbnail]');
+        this.lightbox = document.querySelector('[data-gallery-lightbox]');
+        this.lightboxImage = document.querySelector('[data-gallery-lightbox-image]');
+        this.currentCounter = document.querySelector('[data-gallery-current]');
+        this.totalCounter = document.querySelector('[data-gallery-total]');
+        
+        this.init();
+      }
+
+      init() {
+        this.setupImages();
+        this.setupEventListeners();
+        this.updateCounter();
+      }
+
+      setupImages() {
+        // Get all product images
+        const imageElements = document.querySelectorAll('[data-gallery-image]');
+        this.images = Array.from(imageElements).map(img => ({
+          src: img.src,
+          alt: img.alt,
+          zoomSrc: img.dataset.zoomSrc || img.src
+        }));
+
+        // If no images, hide navigation
+        if (this.images.length <= 1) {
+          this.hideNavigation();
+        }
+      }
+
+      setupEventListeners() {
+        // Thumbnail clicks
+        this.thumbnails.forEach((thumb, index) => {
+          thumb.addEventListener('click', () => this.goToImage(index));
+        });
+
+        // Navigation buttons
+        const prevBtn = document.querySelector('[data-gallery-prev]');
+        const nextBtn = document.querySelector('[data-gallery-next]');
+        
+        if (prevBtn) prevBtn.addEventListener('click', () => this.previousImage());
+        if (nextBtn) nextBtn.addEventListener('click', () => this.nextImage());
+
+        // Zoom button
+        const zoomBtn = document.querySelector('[data-gallery-zoom-btn]');
+        if (zoomBtn) zoomBtn.addEventListener('click', () => this.openLightbox());
+
+        // Main image click to open lightbox
+        if (this.mainImage) {
+          this.mainImage.addEventListener('click', () => this.openLightbox());
+        }
+
+        // Lightbox controls
+        const lightboxClose = document.querySelectorAll('[data-gallery-close]');
+        const lightboxPrev = document.querySelector('[data-gallery-lightbox-prev]');
+        const lightboxNext = document.querySelector('[data-gallery-lightbox-next]');
+
+        lightboxClose.forEach(btn => {
+          btn.addEventListener('click', () => this.closeLightbox());
+        });
+
+        if (lightboxPrev) lightboxPrev.addEventListener('click', () => this.previousImage());
+        if (lightboxNext) lightboxNext.addEventListener('click', () => this.nextImage());
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => this.handleKeyboard(e));
+
+        // Touch/swipe support
+        this.setupTouchEvents();
+      }
+
+      setupTouchEvents() {
+        let startX = 0;
+        let startY = 0;
+
+        const handleTouchStart = (e) => {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        };
+
+        const handleTouchEnd = (e) => {
+          if (!startX || !startY) return;
+
+          const endX = e.changedTouches[0].clientX;
+          const endY = e.changedTouches[0].clientY;
+          const diffX = startX - endX;
+          const diffY = startY - endY;
+
+          // Only handle horizontal swipes
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0) {
+              this.nextImage();
+            } else {
+              this.previousImage();
+            }
+          }
+
+          startX = 0;
+          startY = 0;
+        };
+
+        const imageContainer = document.querySelector('[data-gallery-main]');
+        if (imageContainer) {
+          imageContainer.addEventListener('touchstart', handleTouchStart, { passive: true });
+          imageContainer.addEventListener('touchend', handleTouchEnd, { passive: true });
+        }
+      }
+
+      handleKeyboard(e) {
+        if (!this.lightbox.classList.contains('product-gallery__lightbox--active')) return;
+
+        switch(e.key) {
+          case 'Escape':
+            this.closeLightbox();
+            break;
+          case 'ArrowLeft':
+            e.preventDefault();
+            this.previousImage();
+            break;
+          case 'ArrowRight':
+            e.preventDefault();
+            this.nextImage();
+            break;
+        }
+      }
+
+      goToImage(index) {
+        if (index < 0 || index >= this.images.length) return;
+
+        this.currentIndex = index;
+        this.updateMainImage();
+        this.updateThumbnails();
+        this.updateCounter();
+      }
+
+      previousImage() {
+        const newIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.images.length - 1;
+        this.goToImage(newIndex);
+      }
+
+      nextImage() {
+        const newIndex = this.currentIndex < this.images.length - 1 ? this.currentIndex + 1 : 0;
+        this.goToImage(newIndex);
+      }
+
+      updateMainImage() {
+        if (!this.mainImage || !this.images[this.currentIndex]) return;
+
+        const currentImage = this.images[this.currentIndex];
+        this.mainImage.src = currentImage.src;
+        this.mainImage.alt = currentImage.alt;
+        this.mainImage.dataset.zoomSrc = currentImage.zoomSrc;
+      }
+
+      updateThumbnails() {
+        this.thumbnails.forEach((thumb, index) => {
+          thumb.classList.toggle('product-gallery__thumbnail--active', index === this.currentIndex);
+        });
+      }
+
+      updateCounter() {
+        if (this.currentCounter) {
+          this.currentCounter.textContent = this.currentIndex + 1;
+        }
+      }
+
+      openLightbox() {
+        if (!this.images[this.currentIndex]) return;
+
+        this.lightbox.classList.add('product-gallery__lightbox--active');
+        this.updateLightboxImage();
+        document.body.style.overflow = 'hidden';
+      }
+
+      closeLightbox() {
+        this.lightbox.classList.remove('product-gallery__lightbox--active');
+        document.body.style.overflow = '';
+      }
+
+      updateLightboxImage() {
+        if (!this.lightboxImage || !this.images[this.currentIndex]) return;
+
+        const currentImage = this.images[this.currentIndex];
+        this.lightboxImage.src = currentImage.zoomSrc;
+        this.lightboxImage.alt = currentImage.alt;
+      }
+
+      hideNavigation() {
+        const nav = document.querySelector('.product-gallery__nav');
+        const counter = document.querySelector('.product-gallery__counter');
+        if (nav) nav.style.display = 'none';
+        if (counter) counter.style.display = 'none';
+      }
+    }
+
+    // Initialize gallery
+    new ProductGallery();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Gallery",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "Enable image zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lightbox",
+      "label": "Enable lightbox",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show thumbnails",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_size",
+      "min": 60,
+      "max": 120,
+      "step": 10,
+      "label": "Thumbnail size (px)",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Gallery"
+    }
+  ]
+}
+{% endschema %}

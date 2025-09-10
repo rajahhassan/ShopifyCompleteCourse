@@ -1,0 +1,263 @@
+{% comment %}
+  Collection Pagination Section
+  Features: Page navigation with previous/next and page numbers
+{% endcomment %}
+
+<section class="collection-pagination" id="collection-pagination">
+  <div class="collection-pagination__container">
+    {% if paginate.pages > 1 %}
+      <nav class="collection-pagination__nav" aria-label="Collection pagination">
+        <div class="collection-pagination__info">
+          <span class="collection-pagination__showing">
+            {{ 'collections.pagination.showing' | t: current: paginate.current_offset | plus: 1, total: paginate.items }}
+          </span>
+        </div>
+        
+        <div class="collection-pagination__controls">
+          <!-- Previous Button -->
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="collection-pagination__button collection-pagination__button--prev">
+              <svg class="collection-pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="15,18 9,12 15,6"></polyline>
+              </svg>
+              <span>{{ 'collections.pagination.previous' | t }}</span>
+            </a>
+          {% else %}
+            <span class="collection-pagination__button collection-pagination__button--prev collection-pagination__button--disabled">
+              <svg class="collection-pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="15,18 9,12 15,6"></polyline>
+              </svg>
+              <span>{{ 'collections.pagination.previous' | t }}</span>
+            </span>
+          {% endif %}
+
+          <!-- Page Numbers -->
+          <div class="collection-pagination__pages">
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <a href="{{ part.url }}" class="collection-pagination__page collection-pagination__page--link">
+                  {{ part.title }}
+                </a>
+              {% elsif part.title == paginate.current_page %}
+                <span class="collection-pagination__page collection-pagination__page--current" aria-current="page">
+                  {{ part.title }}
+                </span>
+              {% else %}
+                <span class="collection-pagination__page collection-pagination__page--dots">
+                  {{ part.title }}
+                </span>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <!-- Next Button -->
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="collection-pagination__button collection-pagination__button--next">
+              <span>{{ 'collections.pagination.next' | t }}</span>
+              <svg class="collection-pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="9,18 15,12 9,6"></polyline>
+              </svg>
+            </a>
+          {% else %}
+            <span class="collection-pagination__button collection-pagination__button--next collection-pagination__button--disabled">
+              <span>{{ 'collections.pagination.next' | t }}</span>
+              <svg class="collection-pagination__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="9,18 15,12 9,6"></polyline>
+              </svg>
+            </span>
+          {% endif %}
+        </div>
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .collection-pagination {
+    padding: var(--spacing-3xl) 0;
+    background: var(--color-background-light);
+  }
+
+  .collection-pagination__container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+  }
+
+  .collection-pagination__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
+
+  .collection-pagination__info {
+    flex-shrink: 0;
+  }
+
+  .collection-pagination__showing {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+  }
+
+  .collection-pagination__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .collection-pagination__button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+  }
+
+  .collection-pagination__button:hover:not(.collection-pagination__button--disabled) {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .collection-pagination__button--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--color-background-light);
+    color: var(--color-text-muted);
+  }
+
+  .collection-pagination__icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+  }
+
+  .collection-pagination__pages {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .collection-pagination__page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+  }
+
+  .collection-pagination__page--link {
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+  }
+
+  .collection-pagination__page--link:hover {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .collection-pagination__page--current {
+    background: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .collection-pagination__page--dots {
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    cursor: default;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .collection-pagination__nav {
+      flex-direction: column;
+      gap: var(--spacing-md);
+      text-align: center;
+    }
+
+    .collection-pagination__controls {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .collection-pagination__pages {
+      order: -1;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .collection-pagination__button {
+      padding: var(--spacing-sm);
+    }
+
+    .collection-pagination__button span {
+      display: none;
+    }
+
+    .collection-pagination__button .collection-pagination__icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .collection-pagination__pages {
+      gap: 2px;
+    }
+
+    .collection-pagination__page {
+      min-width: 36px;
+      height: 36px;
+      font-size: var(--font-size-xs);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Pagination",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_page_numbers",
+      "label": "Show page numbers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_previous_next",
+      "label": "Show previous/next buttons",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Pagination"
+    }
+  ]
+}
+{% endschema %}

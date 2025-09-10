@@ -1,0 +1,16 @@
+{
+  "current": {
+   "sections": {
+    "collection-loop": {
+      "type": "collection-loop",
+      "settings": {
+        "hide_soldOut": true,
+        "link_color": "#000"
+      }
+    }
+   },
+   "content_for_index": ["collection-loop"]
+   
+   
+  }
+}

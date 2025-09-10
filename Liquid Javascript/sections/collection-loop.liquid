@@ -1,0 +1,44 @@
+<div>
+<h1>Collection Loop</h1>
+
+    <ul>
+        {% for product in collections['summer'].products %}
+            <h1>collection name: {{collections.title}}</h1>
+                <li>
+                    <a style="color:{{settings.link_color}}" href={{product.url}}>
+                        {{product.title}}
+                    </a>
+                    </li>
+           
+        {% endfor %}
+    </ul>
+</div>
+
+
+{% schema %}
+{
+    "name": "Collection Loop",
+    "settings": [
+        {
+            "type": "checkbox",
+            "id":"hide_soldOut",
+            "label":"Hide Sold Out Products",
+            "default":false
+        },
+        {
+            "type": "color",
+            "id":"link_color",
+            "label":"Link Color",
+            "default":"#000"
+        }
+        ],
+        "presets": [
+            {
+                "name": "Collection Loop",
+                "settings": {
+                
+                }
+            }
+        ]
+}
+{% endschema %}

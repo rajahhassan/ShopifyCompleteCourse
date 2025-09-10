@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "product-gallery": {
+      "type": "product-gallery",
+      "settings": {
+        "show_thumbnails": true,
+        "show_zoom": true,
+        "gallery_layout": "grid"
+      }
+    },
+    "product-info": {
+      "type": "product-info",
+      "settings": {
+        "show_vendor": true,
+        "show_sku": true,
+        "show_rating": true,
+        "show_share_buttons": true,
+        "show_quantity_selector": true,
+        "show_dynamic_checkout": true
+      }
+    },
+    "product-tabs": {
+      "type": "product-tabs",
+      "settings": {
+        "show_description": true,
+        "show_specifications": true,
+        "show_shipping": true,
+        "show_reviews": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "product-gallery",
+    "product-info",
+    "product-tabs",
+    "product-recommendations"
+  ]
+}

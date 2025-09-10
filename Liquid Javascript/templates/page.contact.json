@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact",
+      "settings": {
+        "title": "Contact Us",
+        "subtitle": "We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+        "show_form": true,
+        "show_info": true
+      }
+    }
+  },
+  "order": [
+    "contact"
+  ]
+}

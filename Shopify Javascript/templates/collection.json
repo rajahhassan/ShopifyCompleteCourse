@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "collections": {
+      "type": "template-collection-list",
+      "settings": {
+        "heading": "Shop by Category",
+        "collections_to_show": 4
+      }
+    }
+  },
+  "order": [
+    "collections"
+  ]
+}

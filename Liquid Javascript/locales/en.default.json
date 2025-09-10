@@ -1,0 +1,623 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to main content",
+      "skip_to_text": "Skip to main content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "account": "Account",
+      "cart": "Shopping cart",
+      "loading": "Loading",
+      "error": "Error occurred",
+      "success": "Success",
+      "warning": "Warning",
+      "refresh_page": "Refresh page",
+      "link_messages": {
+        "new_window": "Opens in a new window"
+      }
+    },
+    "navigation": {
+      "home": "Home",
+      "products": "Products",
+      "collections": "Collections",
+      "about": "About",
+      "contact": "Contact",
+      "account": "Account",
+      "cart": "Cart",
+      "search": "Search",
+      "menu": "Menu",
+      "close": "Close"
+    },
+    "search": {
+      "placeholder": "Search products...",
+      "no_results": "No products found",
+      "results_with_count": {
+        "one": "{{ count }} product found for \"{{ terms }}\"",
+        "other": "{{ count }} products found for \"{{ terms }}\""
+      },
+      "title": "Search",
+      "search_our_store": "Search our store..."
+    },
+    "buttons": {
+      "add_to_cart": "Add to cart",
+      "buy_now": "Buy now",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "view_details": "View details",
+      "learn_more": "Learn more",
+      "read_more": "Read more",
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "close": "Close",
+      "cancel": "Cancel",
+      "save": "Save",
+      "edit": "Edit",
+      "delete": "Delete",
+      "submit": "Submit",
+      "continue": "Continue",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "update": "Update",
+      "remove": "Remove",
+      "clear": "Clear",
+      "apply": "Apply",
+      "checkout": "Checkout",
+      "continue_shopping": "Continue shopping"
+    },
+    "forms": {
+      "email": "Email",
+      "password": "Password",
+      "confirm_password": "Confirm password",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State/Province",
+      "zip": "ZIP/Postal code",
+      "country": "Country",
+      "required": "Required",
+      "optional": "Optional",
+      "invalid_email": "Please enter a valid email address",
+      "password_too_short": "Password must be at least 6 characters",
+      "passwords_dont_match": "Passwords don't match",
+      "name": "Name",
+      "subject": "Subject",
+      "message": "Message",
+      "message_placeholder": "Tell us what you're thinking...",
+      "quantity": "Quantity",
+      "note": "Note",
+      "note_placeholder": "Add a note to your order"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of",
+      "showing": "Showing {{ current }} of {{ total }}"
+    },
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information",
+    "share": {
+      "success_message": "Link copied to clipboard"
+    }
+  },
+  "sections": {
+    "slideshow": {
+      "pause_slideshow": "Pause slideshow",
+      "play_slideshow": "Play slideshow"
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": "Logo image",
+        "logo_width": "Logo width",
+        "logo_height": "Logo height",
+        "header_height": "Header height",
+        "header_bg_color": "Background color",
+        "text_color": "Text color",
+        "accent_color": "Accent color",
+        "border_color": "Border color",
+        "show_search": "Show search",
+        "search_placeholder": "Search placeholder text",
+        "show_account": "Show account link",
+        "menu": "Main menu"
+      }
+    },
+    "hero_banner": {
+      "name": "Hero Banner",
+      "settings": {
+        "title": "Title",
+        "subtitle": "Subtitle",
+        "button_text": "Button text",
+        "button_url": "Button URL",
+        "background_image": "Background image",
+        "overlay_opacity": "Overlay opacity"
+      }
+    },
+    "featured_collections": {
+      "name": "Featured Collections",
+      "settings": {
+        "heading": "Heading",
+        "subheading": "Subheading",
+        "collections": "Collections to display"
+      }
+    },
+    "about": {
+      "name": "About",
+      "settings": {
+        "title": "Title",
+        "subtitle": "Subtitle",
+        "background_image": "Background image",
+        "overlay_opacity": "Overlay opacity",
+        "show_story": "Show story section",
+        "story_heading": "Story heading",
+        "story_content": "Story content",
+        "story_image": "Story image",
+        "image_position": "Image position",
+        "show_stats": "Show statistics",
+        "stat_1_value": "Statistic 1 value",
+        "stat_1_label": "Statistic 1 label",
+        "stat_2_value": "Statistic 2 value",
+        "stat_2_label": "Statistic 2 label",
+        "stat_3_value": "Statistic 3 value",
+        "stat_3_label": "Statistic 3 label",
+        "show_values": "Show values section",
+        "values_heading": "Values heading",
+        "show_team": "Show team section",
+        "team_heading": "Team heading",
+        "show_team_images": "Show team member images",
+        "show_social_links": "Show social media links"
+      }
+    },
+    "contact": {
+      "name": "Contact",
+      "settings": {
+        "title": "Title",
+        "subtitle": "Subtitle",
+        "show_form": "Show contact form",
+        "show_info": "Show contact information"
+      }
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "show_recommendations": "Show product recommendations"
+      },
+      "cart_error": "There was an error while updating your cart. Please try again.",
+      "cart_quantity_error": "You can only add {{ quantity }} of this item to your cart."
+    },
+    "collection_header": {
+      "name": "Collection Header",
+      "settings": {
+        "show_description": "Show collection description",
+        "show_image": "Show collection image"
+      }
+    },
+    "collection_products": {
+      "name": "Collection Products",
+      "settings": {
+        "products_per_page": "Products per page",
+        "show_filters": "Show filters",
+        "show_sort": "Show sort options"
+      }
+    },
+    "product_info": {
+      "name": "Product Info",
+      "settings": {
+        "show_vendor": "Show vendor",
+        "show_sku": "Show SKU",
+        "show_share_buttons": "Show share buttons",
+        "show_quantity_selector": "Show quantity selector"
+      }
+    },
+    "product_gallery": {
+      "name": "Product Gallery",
+      "settings": {
+        "enable_zoom": "Enable image zoom",
+        "enable_lightbox": "Enable lightbox",
+        "show_thumbnails": "Show thumbnails"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "product": "product",
+      "products": "products",
+      "filters": "Filters",
+      "sort_by": "Sort by",
+      "no_products": "No products found",
+      "no_products_text": "Try adjusting your search or filter to find what you're looking for.",
+      "view_all_products": "View all products",
+      "all_products": "All Products",
+      "collection": "Collection",
+      "collections": "Collections"
+    },
+    "sorting": {
+      "featured": "Featured",
+      "best_selling": "Best Selling",
+      "az": "Alphabetically, A-Z",
+      "za": "Alphabetically, Z-A",
+      "price_ascending": "Price, low to high",
+      "price_descending": "Price, high to low",
+      "date_descending": "Date, new to old",
+      "date_ascending": "Date, old to new"
+    },
+    "pagination": {
+      "showing": "Showing {{ current }} of {{ total }} products",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of"
+    }
+  },
+  "products": {
+    "product": {
+      "sale": "Sale",
+      "sold_out": "Sold out",
+      "new": "New",
+      "add_to_cart": "Add to cart",
+      "quick_view": "Quick view",
+      "add_to_wishlist": "Add to wishlist",
+      "compare": "Compare",
+      "sku": "SKU",
+      "reviews": "reviews",
+      "save": "Save",
+      "quantity": "Quantity",
+      "in_stock": "In stock",
+      "out_of_stock": "Out of stock",
+      "unavailable": "Unavailable",
+      "share": "Share",
+      "vendor": "Vendor",
+      "type": "Type",
+      "tags": "Tags",
+      "description": "Description",
+      "specifications": "Specifications",
+      "shipping": "Shipping",
+      "returns": "Returns",
+      "warranty": "Warranty",
+      "dimensions": "Dimensions",
+      "weight": "Weight",
+      "color": "Color",
+      "size": "Size",
+      "material": "Material",
+      "care_instructions": "Care Instructions",
+      "value_unavailable": "Value '{{ option_value }}' is unavailable",
+      "media": {
+        "image_available": "Image {{ index }} is now available in gallery view"
+      }
+    },
+    "recommendations": {
+      "title": "You might also like",
+      "no_products": "No recommendations available",
+      "no_products_text": "We couldn't find any related products at the moment.",
+      "view_all_products": "View all products"
+    },
+    "tabs": {
+      "description": "Description",
+      "specifications": "Specifications",
+      "reviews": "Reviews",
+      "shipping": "Shipping",
+      "returns": "Returns",
+      "sku": "SKU",
+      "brand": "Brand",
+      "type": "Type",
+      "dimensions": "Dimensions",
+      "tags": "Tags",
+      "no_reviews": "No reviews yet",
+      "no_reviews_text": "Be the first to review this product!",
+      "free_shipping": "Free Shipping",
+      "free_shipping_text": "Free shipping on orders over $50",
+      "delivery_time": "Delivery Time",
+      "delivery_time_text": "Standard delivery: 3-5 business days",
+      "returns_text": "30-day return policy for unused items"
+    },
+    "gallery": {
+      "no_image": "No image available",
+      "zoom": "Zoom image",
+      "previous": "Previous image",
+      "next": "Next image",
+      "close": "Close lightbox",
+      "image_of": "Image {{ current }} of {{ total }}"
+    }
+  },
+  "templates": {
+    "index": {
+      "title": "Home",
+      "description": "Welcome to our store"
+    },
+    "product": {
+      "title": "Product",
+      "description": "Product details"
+    },
+    "collection": {
+      "title": "Collection",
+      "description": "Browse our collection"
+    },
+    "cart": {
+      "title": "Shopping Cart",
+      "description": "Review your items"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "description": "Complete your purchase"
+    },
+    "account": {
+      "title": "Account",
+      "description": "Manage your account"
+    },
+    "login": {
+      "title": "Login",
+      "description": "Sign in to your account"
+    },
+    "register": {
+      "title": "Register",
+      "description": "Create a new account"
+    },
+    "search": {
+      "title": "Search",
+      "description": "Search results"
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist"
+    },
+    "page": {
+      "about": {
+        "title": "About Us",
+        "description": "Learn more about our company"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "description": "Get in touch with us"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Shopping Cart",
+      "subtitle": "Review your items and proceed to checkout",
+      "item": "item",
+      "items": "items",
+      "continue_shopping": "Continue Shopping",
+      "cart": "Cart",
+      "checkout": "Checkout",
+      "complete": "Complete",
+      "order_summary": "Order Summary",
+      "subtotal": "Subtotal",
+      "tax_included": "Tax included",
+      "shipping": "Shipping",
+      "free": "Free",
+      "calculated_at_checkout": "Calculated at checkout",
+      "total": "Total",
+      "subscription": "Subscription",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "remove_item": "Remove item",
+      "note": "Order Note",
+      "note_placeholder": "Add a note to your order",
+      "update": "Update Cart",
+      "empty": "Your cart is empty",
+      "empty_text": "Looks like you haven't added anything to your cart yet.",
+      "promo_code": "Promo Code",
+      "promo_code_placeholder": "Enter promo code",
+      "apply": "Apply",
+      "secure_checkout": "Secure Checkout",
+      "money_back": "30-Day Money Back Guarantee",
+      "payment_methods": "We Accept",
+      "clear_cart": "Clear Cart",
+      "clear_cart_confirm": "Are you sure you want to clear your cart?",
+      "you_might_also_like": "You might also like",
+      "free_shipping": "Free Shipping",
+      "free_shipping_desc": "Free shipping on orders over $50",
+      "fast_delivery": "Fast Delivery",
+      "fast_delivery_desc": "Quick and reliable shipping",
+      "secure_checkout_desc": "Your payment information is secure"
+    },
+    "recommendations": {
+      "title": "You might also like",
+      "no_products": "No recommendations available",
+      "no_products_text": "We couldn't find any related products at the moment.",
+      "view_all_products": "View all products"
+    }
+  },
+  "pages": {
+    "about": {
+      "title": "About Us",
+      "subtitle": "Learn more about our story and mission",
+      "story_heading": "Our Story",
+      "values_heading": "Our Values",
+      "team_heading": "Meet Our Team"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "subtitle": "Get in touch with us",
+      "form": {
+        "title": "Send us a message",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "subject": "Subject",
+        "message": "Message",
+        "message_placeholder": "Tell us what you're thinking...",
+        "submit": "Send Message"
+      },
+      "info": {
+        "title": "Contact Information",
+        "phone": "Phone",
+        "email": "Email",
+        "address": "Address",
+        "hours": "Business Hours",
+        "phone_placeholder": "Phone number not available",
+        "email_placeholder": "Email not available",
+        "address_placeholder": "Address not available",
+        "monday_friday": "Monday - Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "closed": "Closed",
+        "response_time": "Response Time",
+        "response_time_text": "We typically respond to all inquiries within 24 hours during business days."
+      }
+    },
+    "404": {
+      "title": "Page Not Found",
+      "subtitle": "Sorry, we couldn't find the page you're looking for",
+      "search_placeholder": "Search our store",
+      "popular_links": "Popular Links",
+      "what_would_you_like": "What would you like to do?",
+      "help_text": "If you think this is an error, please contact us.",
+      "back_to_home": "Back to Home"
+    },
+    "search": {
+      "title": "Search Results",
+      "no_results": "No results found",
+      "no_results_text": "Try adjusting your search or filter to find what you're looking for.",
+      "results_for": "Results for",
+      "results_count": "results found"
+    },
+    "blog": {
+      "title": "Blog",
+      "read_more": "Read More",
+      "by_author": "By",
+      "published_on": "Published on",
+      "no_articles": "No articles found",
+      "no_articles_text": "Check back later for new content."
+    },
+    "article": {
+      "read_time": "min read",
+      "tags": "Tags",
+      "share": "Share",
+      "previous_article": "Previous Article",
+      "next_article": "Next Article",
+      "related_articles": "Related Articles"
+    }
+  },
+  "about": {
+    "team": {
+      "member_name": "Team Member",
+      "member_role": "Role",
+      "member_bio": "Brief description of the team member and their contributions.",
+      "no_team": "No team information available",
+      "no_team_text": "Team information will be added soon."
+    }
+  },
+  "blog": {
+    "pagination": {
+      "showing": "Showing {{ current }} of {{ total }} articles",
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "search": {
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "footer": {
+    "newsletter": {
+      "title": "Subscribe to our newsletter",
+      "subtitle": "Get the latest updates on new products and exclusive offers",
+      "email_placeholder": "Enter your email",
+      "subscribe": "Subscribe",
+      "success": "Thank you for subscribing!",
+      "error": "Something went wrong. Please try again."
+    },
+    "social": {
+      "follow_us": "Follow us",
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn"
+    },
+    "links": {
+      "about": "About Us",
+      "contact": "Contact",
+      "shipping": "Shipping",
+      "returns": "Returns",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "faq": "FAQ",
+      "size_guide": "Size Guide",
+      "track_order": "Track Your Order"
+    },
+    "payment": {
+      "secure_payment": "Secure Payment",
+      "accepted_cards": "We accept all major credit cards",
+      "ssl_secured": "SSL Secured"
+    },
+    "copyright": "© {{ year }} {{ shop.name }}. All rights reserved.",
+    "powered_by": "Powered by Shopify"
+  },
+  "notifications": {
+    "cart": {
+      "item_added": "Item added to cart",
+      "item_removed": "Item removed from cart",
+      "quantity_updated": "Quantity updated",
+      "cart_cleared": "Cart cleared",
+      "error_adding": "Error adding item to cart",
+      "error_removing": "Error removing item from cart"
+    },
+    "wishlist": {
+      "item_added": "Item added to wishlist",
+      "item_removed": "Item removed from wishlist",
+      "error_adding": "Error adding item to wishlist",
+      "error_removing": "Error removing item from wishlist"
+    },
+    "newsletter": {
+      "success": "Thank you for subscribing!",
+      "error": "Something went wrong. Please try again.",
+      "already_subscribed": "You're already subscribed to our newsletter"
+    },
+    "contact": {
+      "success": "Thank you for your message! We'll get back to you soon.",
+      "error": "There was an error sending your message. Please try again."
+    }
+  },
+  "errors": {
+    "general": "Something went wrong. Please try again.",
+    "network": "Network error. Please check your connection.",
+    "server": "Server error. Please try again later.",
+    "not_found": "The requested resource was not found.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "forbidden": "Access to this resource is forbidden.",
+    "validation": "Please check your input and try again."
+  },
+  "time": {
+    "now": "now",
+    "minute_ago": "{{ count }} minute ago",
+    "minutes_ago": "{{ count }} minutes ago",
+    "hour_ago": "{{ count }} hour ago",
+    "hours_ago": "{{ count }} hours ago",
+    "day_ago": "{{ count }} day ago",
+    "days_ago": "{{ count }} days ago",
+    "week_ago": "{{ count }} week ago",
+    "weeks_ago": "{{ count }} weeks ago",
+    "month_ago": "{{ count }} month ago",
+    "months_ago": "{{ count }} months ago",
+    "year_ago": "{{ count }} year ago",
+    "years_ago": "{{ count }} years ago"
+  },
+  "currency": {
+    "symbol": "$",
+    "code": "USD",
+    "format": "{{ amount }}"
+  },
+  "date": {
+    "format": "%B %d, %Y",
+    "time_format": "%I:%M %p",
+    "datetime_format": "%B %d, %Y at %I:%M %p"
+  }
+}
